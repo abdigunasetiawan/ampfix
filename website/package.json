@@ -1,0 +1,25 @@
+{
+  "name": "website",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "test": "npm run build && node scripts/check.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@tabler/icons": "^3.62.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0"
+  },
+  "private": true
+}

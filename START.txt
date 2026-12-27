@@ -1,0 +1,65 @@
+AmpFix | Windows 64-bit | v1.0.0
+
+BAHASA INDONESIA
+Pakai panah atas/bawah atau ketik tombol pilihan lalu tekan Enter.
+1. Ekstrak ZIP. Klik dua kali ampfix.exe dan pilih 1 untuk Bahasa Indonesia.
+2. Ketik 1 lalu Enter untuk memeriksa XAMPP. Jika lokasi salah, gunakan menu 5.
+3. Jika Apache atau MySQL belum aktif, buka XAMPP Control Panel dan klik Start.
+   Jalankan pemeriksaan lagi. Layanan yang belum aktif bisa saja normal.
+4. Hanya jika muncul AP001, pilih menu 2. Tekan Enter untuk mencoba port 8080.
+   Periksa perubahan. Ketik YA untuk menyimpan atau tekan Enter untuk batal.
+5. Mulai ulang Apache. Contoh untuk folder htdocs/kampus pada port 8080
+   http://localhost:8080/kampus/
+6. Untuk membatalkan perubahan, pilih menu 4 dan pilih cadangan sebelum perubahan.
+
+7. Jika muncul PH001, pilih menu 7 untuk mengaktifkan MySQLi dan PDO MySQL.
+   Periksa perubahan dan ketik YA. Mulai ulang Apache. Menu 8 memulihkan
+   php.ini jika pengaturan lainnya belum berubah.
+8. Jika MySQL gagal menyala dan ada masalah penyimpanan, minta bantuan
+   asisten. Biarkan MySQL berhenti dan pilih menu 9 pada komputer pribadi.
+   AmpFix mencoba mengekspor file SQL dari salinan database. Hanya mendukung
+   MariaDB standar. Masukkan kata sandi root pada kolom tersembunyi atau
+   tekan Enter jika kosong. Jaga kerahasiaan file SQL. Hasil mungkin tidak lengkap.
+   Uji impor hanya di instalasi terpisah yang kosong. Simpan data asli.
+
+Tombol tambahan
+S   Jika muncul AP002, tinjau port HTTPS baru. Mulai ulang Apache.
+P   Jika muncul PM002, jalankan MySQL lalu cocokkan port phpMyAdmin.
+B   Batalkan perubahan HTTPS atau phpMyAdmin dengan memilih cadangan.
+R   Simpan laporan untuk asisten lab. Bagikan TXT saja, jangan file SQL.
+
+Menu 3 dan 4 hanya untuk pengaturan Apache (httpd.conf). Database dan tugas
+di htdocs tidak dicadangkan. Gunakan hanya pada instalasi XAMPP tepercaya.
+Jika muncul kesalahan database, jangan hapus berkas data. Minta bantuan
+asisten lab dan tunjukkan kode yang muncul. Menu 6 mengganti bahasa.
+
+ENGLISH
+Use the up/down arrows or a shortcut, then press Enter.
+1. Extract the ZIP. Double-click ampfix.exe and choose 2 for English.
+2. Type 1 and press Enter to check XAMPP. Use option 5 to select its folder.
+3. If Apache or MySQL is idle, click Start in XAMPP Control Panel and check again.
+4. For AP001 only, choose 2. Press Enter to try port 8080. Review the changes.
+   Type YES to save, or press Enter to cancel.
+5. Restart Apache. Example for htdocs/campus on port 8080
+   http://localhost:8080/campus/
+6. To undo, choose 4 and select the backup made before your change.
+
+7. For PH001, choose 7 to enable MySQLi and PDO MySQL. Review and type YES.
+   Restart Apache. Option 8 restores php.ini if other settings have not changed.
+8. For storage errors preventing MySQL startup, ask a lab assistant for help.
+   Keep MySQL stopped and use option 9 on a private PC. AmpFix tries to export
+   SQL from a copy. Use standard MariaDB. Enter the
+   root password at the hidden prompt, or press Enter if blank. Keep the SQL private.
+   Export may be incomplete. Test on a separate empty installation only.
+   Preserve your original data.
+
+Other shortcuts
+S   For AP002, review the new HTTPS port and restart Apache after saving.
+P   For PM002, start MySQL and match the phpMyAdmin port.
+B   Undo HTTPS or phpMyAdmin changes using a backup.
+R   Save a report for a lab assistant. Share the TXT only, never SQL.
+
+Options 3 and 4 cover Apache settings (httpd.conf) only. They do not back up
+databases or coursework in htdocs. Only use trusted XAMPP installations.
+For database errors, keep the data files and show the error code to your lab
+assistant. Option 6 changes language.

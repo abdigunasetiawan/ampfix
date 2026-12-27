@@ -1,0 +1,8 @@
+.tools/
+website/node_modules/
+website/dist/
+website/.astro/
+website/public/downloads/
+cli/*.exe
+release/
+*.log

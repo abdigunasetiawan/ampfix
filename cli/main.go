@@ -14,7 +14,7 @@ import (
 	"ampfix/internal/repair"
 )
 
-const version = "1.1.1"
+const version = "1.1.2"
 
 type ui struct {
 	askPassword        bool

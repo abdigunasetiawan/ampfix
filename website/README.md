@@ -15,7 +15,7 @@ Buka alamat localhost yang dicetak oleh Astro. Vercel membangun folder website d
 
 ## Build dan pengujian
 
-Unduhan mengarah langsung ke GitHub Releases. Saat merilis versi baru, perbarui versi dan checksum peluncur public/run/index.html serta tautan unduhan di halaman Astro.
+Unduhan mengarah langsung ke GitHub Releases. Nomor versi berasal dari package.json. prepare-release.ps1 di folder utama memperbaruinya bersama versi dan checksum di public/run/index.html.
 
 ```powershell
 npm.cmd test

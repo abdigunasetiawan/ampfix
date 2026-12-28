@@ -1,6 +1,6 @@
 # AmpFix untuk Windows x64
 
-Versi 1.1.1. Aplikasi pendamping XAMPP independen untuk praktikum. Panduan dua bahasa ada di [START.txt](START.txt).
+Versi 1.1.2. Aplikasi pendamping XAMPP independen untuk praktikum. Panduan dua bahasa ada di [START.txt](START.txt).
 
 [Website dan demo](https://ampfix.vercel.app/) · [English quick start](START.txt) · [Downloads](https://github.com/abdigunasetiawan/ampfix/releases)
 
@@ -12,7 +12,7 @@ Jalankan di PowerShell setelah memeriksa [skrip peluncur](website/public/run/ind
 irm "https://ampfix.vercel.app/run/" | iex
 ```
 
-Buka ampfix.exe dari [ZIP Windows x64](https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.1/ampfix-windows-amd64.zip) setelah diekstrak dengan klik dua kali. Gunakan panah atas/bawah atau tombol pilihan. Pilih bahasa, lalu ketik **A** dan tekan Enter. AmpFix memeriksa Apache, MySQL, PHP, dan izin Quit, menampilkan daftar perbaikan, lalu memperbaikinya setelah kamu ketik YA sekali. Klik Start di XAMPP Control Panel dan tekan Enter di AmpFix untuk memeriksa lagi. Kerusakan data MySQL (MY003) tidak diperbaiki otomatis.
+Buka ampfix.exe dari [ZIP Windows x64](https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.2/ampfix-windows-amd64.zip) setelah diekstrak dengan klik dua kali. Gunakan panah atas/bawah atau tombol pilihan. Pilih bahasa, lalu ketik **A** dan tekan Enter. AmpFix memeriksa Apache, MySQL, PHP, dan izin Quit, menampilkan daftar perbaikan, lalu memperbaikinya setelah kamu ketik YA sekali. Klik Start di XAMPP Control Panel dan tekan Enter di AmpFix untuk memeriksa lagi. Kerusakan data MySQL (MY003) tidak diperbaiki otomatis.
 
 Menu **1** memeriksa tanpa mengubah apa pun. Pemeriksaan membaca status port, pengaturan, dan bagian akhir log terbaru. Jika Apache atau MySQL belum aktif, coba tombol Start di XAMPP Control Panel dulu.
 
@@ -86,7 +86,7 @@ Preferensi bahasa disimpan di %APPDATA%\AmpFix\language. Opsi --lang berlaku sek
 
 ## Build lokal
 
-Gunakan Windows x64, Go 1.23 atau lebih baru dan Node.js 24. Skrip build menjalankan tes Go, menyiapkan release/ampfix.exe dan menaruh ZIP serta SHA-256 di website/public/downloads. Jalankan build CLI sebelum membangun situs.
+Gunakan Windows x64, Go 1.23 atau lebih baru dan Node.js 24. Untuk ZIP, Go mengunduh versi yang tertulis di cli/go.mod jika belum ada. Skrip build menjalankan tes Go, menyiapkan release/ampfix.exe dan menaruh ZIP serta SHA-256 di website/public/downloads. Jalankan build CLI sebelum membangun situs.
 
 ~~~powershell
 .\build.ps1
@@ -100,9 +100,12 @@ Buka [landing page lokal](http://127.0.0.1:4321/). Untuk pengujian browser gunak
 
 ## Merilis versi baru
 
-1. Ubah versi di cli/main.go, START.txt, dan README.md, lalu tulis catatan di RELEASE.md. Jika ada berkas kode baru, tambahkan ke SOURCES.md.
-2. Setelah tes lolos, push tag seperti v1.1.1. Workflow Release membangun ZIP, mencatat asalnya, dan menerbitkan rilis.
-3. Cocokkan ZIP dari rilis dengan `gh attestation verify`. Baru setelah itu perbarui versi dan SHA-256 di website/public/run/index.html serta versi di website, lalu push ke main.
+1. Tulis catatan di RELEASE.md. Jika ada berkas kode baru, tambahkan ke SOURCES.md.
+2. Jalankan `.\prepare-release.ps1 1.1.2` dengan nomor versi baru. Skrip ini memperbarui semua nomor versi, membangun ZIP, dan menulis SHA-256 di skrip peluncur. Commit hasilnya.
+3. Setelah tes lolos, push tag seperti v1.1.2. Workflow Release membangun ulang ZIP dan berhenti jika SHA-256 berbeda dari skrip peluncur. Jika sama, asalnya dicatat dan rilis diterbitkan.
+4. Cocokkan ZIP dari rilis dengan `gh attestation verify`, lalu push commit yang sama ke main.
+
+Mulai 1.1.2, siapa pun bisa memeriksa rilis dengan membangunnya sendiri: buka kode di tag rilis, jalankan `.\build.ps1`, lalu bandingkan SHA-256 yang ditampilkan.
 
 ## Pengujian kompatibilitas
 

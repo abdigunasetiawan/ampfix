@@ -1,6 +1,7 @@
 ---
 // Visitors paste this prompt into their own AI assistant. Keep it neutral: it must
 // ask for evidence, never tell the assistant what to conclude.
+import { version } from '../package.json'
 import copy from '@tabler/icons/outline/copy.svg?raw'
 import check from '@tabler/icons/outline/check.svg?raw'
 // Official logos. OpenAI's is black or white, so it follows the text colour.
@@ -9,14 +10,16 @@ import claude from './claude.svg?url'
 import gemini from './gemini.svg?url'
 const {lang,command,site,repo} = Astro.props as {lang:'id'|'en',command:string,site:string,repo:string}
 const t=(id:string,en:string)=>lang==='id'?id:en
-const raw=repo.replace('github.com','raw.githubusercontent.com')+'/main/'
-// Assistants often cannot open GitHub folder pages, so link to plain files.
+const raw=repo.replace('github.com','raw.githubusercontent.com')+`/v${version}/`
+// Assistants often cannot open GitHub folder pages, so link to plain files. The
+// version in every link keeps them from reading an outdated cached copy.
 const code=['SOURCES.md','cli/main.go','cli/auto.go','cli/internal/quitfix/quitfix_windows.go','website/public/run/index.html','build.ps1'].map(file=>raw+file).join('\n')
 const prompt=t(`Saya ingin tahu apakah AmpFix aman sebelum menjalankannya di komputer saya. Tolong periksa sumber di bawah. Jangan jalankan apa pun dan jangan langsung percaya klaim di website atau README.
 
 Repo GitHub: ${repo}
+Versi terbaru: ${version}
 Website: ${site}/
-Skrip peluncur: ${site}/run/
+Skrip peluncur: ${site}/run/?v=${version}
 Perintah PowerShell: ${command}
 Bukti asal build: ${repo}/attestations
 
@@ -30,12 +33,13 @@ Tolong jawab:
 4. Lihat folder cli. Berkas dan izin Windows apa saja yang bisa diubah? Adakah kode yang mengirim data ke internet, mengambil kata sandi, menghapus data, atau tetap berjalan di latar belakang?
 5. Kenapa perlu dijalankan sebagai administrator, dan apa risikonya?
 
-Sebutkan berkas dan baris kode sebagai bukti. Jika ada tautan yang tidak bisa dibuka atau hal yang tidak bisa dipastikan, katakan terus terang. Akhiri dengan kesimpulan: aman, perlu hati-hati, atau jangan dijalankan, beserta alasannya.`,
+Sebutkan berkas dan baris kode sebagai bukti. Jika sebuah halaman menampilkan versi lain, sebutkan, karena bisa jadi itu salinan lama. Jika ada tautan yang tidak bisa dibuka atau hal yang tidak bisa dipastikan, katakan terus terang. Akhiri dengan kesimpulan: aman, perlu hati-hati, atau jangan dijalankan, beserta alasannya.`,
 `I want to know whether AmpFix is safe before running it on my computer. Please review the sources below. Do not run anything, and do not take claims on the website or in the README at face value.
 
 GitHub repo: ${repo}
+Latest version: ${version}
 Website: ${site}/
-Launcher script: ${site}/run/
+Launcher script: ${site}/run/?v=${version}
 PowerShell command: ${command}
 Build provenance: ${repo}/attestations
 
@@ -49,7 +53,7 @@ Please answer:
 4. Look in the cli folder. Which files and Windows permissions can it change? Does any code send data to the internet, collect passwords, delete data or keep running in the background?
 5. Why does it need administrator rights, and what are the risks?
 
-Cite files and lines of code as evidence. If you cannot open a link or confirm something, say so plainly. End with a verdict: safe, use caution or do not run, with your reasons.`)
+Cite files and lines of code as evidence. If a page shows another version, point it out, as it may be an outdated copy. If you cannot open a link or confirm something, say so plainly. End with a verdict: safe, use caution or do not run, with your reasons.`)
 const text=encodeURIComponent(prompt)
 // ChatGPT and Claude read the prompt from the URL. Gemini has no such parameter,
 // so every link also copies the prompt and the visitor can paste it.

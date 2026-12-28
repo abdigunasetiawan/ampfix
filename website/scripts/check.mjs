@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 import { preview } from 'astro'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { menu } from '../src/menu.ts'
+const {version}=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'))
+const launcher=readFileSync(new URL('../public/run/index.html',import.meta.url),'utf8')
+assert(launcher.includes(`/download/v${version}/`)&&launcher.includes(`AmpFix ${version} |`))
 const choices=readFileSync(new URL('../../cli/menu.go',import.meta.url),'utf8').split('var choices')[1].split('\n}')[0]
 assert.deepEqual(menu,Array.from(choices.matchAll(/\{"(.*?)", "(.*?)", "(.*?)"\}/g),m=>m.slice(1)))
 mkdirSync('.screens',{recursive:true})
@@ -41,8 +44,8 @@ try {
     await page.locator('#safety .copy').click()
     await toast.getByText('Prompt tersalin').waitFor()
     const prompt=(await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r\n','\n')
-    for(const text of [repo+'\n','https://ampfix.vercel.app/run/\n','irm "https://ampfix.vercel.app/run/" | iex\n','\n5. '])assert(prompt.includes(text),text)
-    assert(prompt.includes('https://raw.githubusercontent.com/abdigunasetiawan/ampfix/main/SOURCES.md\n'))
+    for(const text of [repo+'\n',`https://ampfix.vercel.app/run/?v=${version}\n`,'irm "https://ampfix.vercel.app/run/" | iex\n','\n5. '])assert(prompt.includes(text),text)
+    assert(prompt.includes(`https://raw.githubusercontent.com/abdigunasetiawan/ampfix/v${version}/SOURCES.md\n`))
     for(const [name,key] of [['ChatGPT','prompt'],['Claude','q'],['Gemini']]){
       const link=page.locator('.assistants a',{hasText:name})
       assert(await link.locator('img, .openai').isVisible())
@@ -79,7 +82,7 @@ try {
     console.log('OK',w)
   }
   await page.goto(base+'/')
-  for(const suffix of ['','.sha256'])assert.equal(await page.locator('a[href="https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.1/ampfix-windows-amd64.zip'+suffix+'"]').count(),1)
+  for(const suffix of ['','.sha256'])assert.equal(await page.locator('a[href="https://github.com/abdigunasetiawan/ampfix/releases/download/v'+version+'/ampfix-windows-amd64.zip'+suffix+'"]').count(),1)
   assert.equal(await page.locator('#command-text').textContent(),'irm "https://ampfix.vercel.app/run/" | iex')
   await page.emulateMedia({reducedMotion:'no-preference'})
   await page.clock.install()

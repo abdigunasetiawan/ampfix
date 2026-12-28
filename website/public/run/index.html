@@ -1,8 +1,8 @@
 # AmpFix for Windows x64. Run from PowerShell.
 & {
     $ErrorActionPreference = 'Stop'
-    $url = 'https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.1/ampfix-windows-amd64.zip'
-    $expected = 'cada70a2c8de630c4786b84578fa537045385637bc87efe6a7b7663516ada38c'
+    $url = 'https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.2/ampfix-windows-amd64.zip'
+    $expected = 'cdbaea425973a80a59763fd66590484983b75e8052713be6f4a8b95007bc0743'
     $temp = [IO.Path]::GetTempPath()
     $dir = [IO.Path]::Combine($temp, 'AmpFix-' + [guid]::NewGuid().ToString('N'))
     $zip = [IO.Path]::Combine($dir, 'ampfix.zip')
@@ -10,7 +10,7 @@
     $exe = [IO.Path]::Combine($app, 'ampfix.exe')
     [void][IO.Directory]::CreateDirectory($dir)
     try {
-        Write-Host 'AmpFix 1.1.1 | Downloading and verifying...'
+        Write-Host 'AmpFix 1.1.2 | Downloading and verifying...'
         $ProgressPreference = 'SilentlyContinue'
         Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
         $sha = [Security.Cryptography.SHA256]::Create()

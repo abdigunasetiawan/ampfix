@@ -1,5 +1,6 @@
 ---
 // The dialog text comes from SaveSettings in XAMPP; terminal text from cli/quit.go.
+import { version } from '../package.json'
 import Player from './Player.astro'
 import Xampp, { type Log } from './Xampp.astro'
 import Cursor from './Cursor.astro'
@@ -27,7 +28,7 @@ const log:Log[]=[
       <div class="wt-bar"><span class="wt-tab"><i class="wt-icon"></i>Administrator: Windows PowerShell<i>✕</i></span><span class="wt-new">+ &nbsp;⌄</span><span class="controls"><i>─</i><i>☐</i><i>✕</i></span></div>
       <div class="wt-body">
         <div {...at('4800','7000')}>
-          <p><b class="cyan">&nbsp; AmpFix &nbsp; </b>1.1.1</p><p>&nbsp; C:\xampp</p>
+          <p><b class="cyan">&nbsp; AmpFix &nbsp; </b>{version}</p><p>&nbsp; C:\xampp</p>
           <p>&nbsp; {t('Panah atas/bawah atau tombol pilihan, lalu Enter','Use arrows or a shortcut, then Enter')}</p><p>&nbsp;</p>
           {menu.map(([key,id,en])=><p><span class:list={{reverse:key==='Q'}}>&nbsp;{key==='Q'?'>':<>&nbsp;</>} {key}&nbsp; {t(id,en)}&nbsp; </span></p>)}
         </div>

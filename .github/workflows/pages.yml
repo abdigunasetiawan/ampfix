@@ -1,8 +1,10 @@
 name: Publish Pages
 on:
-  release:
-    types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag (defaults to latest)
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -10,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       AMPFIX_BASE: /ampfix/
@@ -23,11 +26,13 @@ jobs:
       - name: Fetch verified release files
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ inputs.tag }}
         run: |
           mkdir -p website/public/downloads
           cd website/public/downloads
-          gh release download "${TAG:-v1.0.0}" --pattern 'ampfix-windows-amd64.zip*'
+          if [ -z "$TAG" ]; then TAG=$(gh release view --json tagName -q .tagName); fi
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$TAG" --pattern 'ampfix-windows-amd64.zip*'
           sha256sum -c ampfix-windows-amd64.zip.sha256
       - run: npm ci && npm run build
         working-directory: website

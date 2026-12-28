@@ -1,6 +1,6 @@
 # AmpFix untuk Windows x64
 
-Versi 1.1.0. Aplikasi pendamping XAMPP independen untuk praktikum. Panduan dua bahasa ada di [START.txt](START.txt).
+Versi 1.1.1. Aplikasi pendamping XAMPP independen untuk praktikum. Panduan dua bahasa ada di [START.txt](START.txt).
 
 [Website dan demo](https://ampfix.vercel.app/) · [English quick start](START.txt) · [Downloads](https://github.com/abdigunasetiawan/ampfix/releases)
 
@@ -12,7 +12,7 @@ Jalankan di PowerShell setelah memeriksa [skrip peluncur](website/public/run/ind
 irm "https://ampfix.vercel.app/run/" | iex
 ```
 
-Buka ampfix.exe dari [ZIP Windows x64](https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.0/ampfix-windows-amd64.zip) setelah diekstrak dengan klik dua kali. Gunakan panah atas/bawah atau tombol pilihan. Pilih bahasa, lalu ketik **A** dan tekan Enter. AmpFix memeriksa Apache, MySQL, PHP, dan izin Quit, menampilkan daftar perbaikan, lalu memperbaikinya setelah kamu ketik YA sekali. Klik Start di XAMPP Control Panel dan tekan Enter di AmpFix untuk memeriksa lagi. Kerusakan data MySQL (MY003) tidak diperbaiki otomatis.
+Buka ampfix.exe dari [ZIP Windows x64](https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.1/ampfix-windows-amd64.zip) setelah diekstrak dengan klik dua kali. Gunakan panah atas/bawah atau tombol pilihan. Pilih bahasa, lalu ketik **A** dan tekan Enter. AmpFix memeriksa Apache, MySQL, PHP, dan izin Quit, menampilkan daftar perbaikan, lalu memperbaikinya setelah kamu ketik YA sekali. Klik Start di XAMPP Control Panel dan tekan Enter di AmpFix untuk memeriksa lagi. Kerusakan data MySQL (MY003) tidak diperbaiki otomatis.
 
 Menu **1** memeriksa tanpa mengubah apa pun. Pemeriksaan membaca status port, pengaturan, dan bagian akhir log terbaru. Jika Apache atau MySQL belum aktif, coba tombol Start di XAMPP Control Panel dulu.
 

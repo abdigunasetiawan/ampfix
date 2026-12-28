@@ -26,7 +26,7 @@ const t=(id:string,en:string)=>lang==='id'?id:en
 const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/'
 const home=base+lang+'/'
 const repo='https://github.com/abdigunasetiawan/ampfix'
-const download=repo+'/releases/download/v1.1.0/ampfix-windows-amd64.zip'
+const download=repo+'/releases/download/v1.1.1/ampfix-windows-amd64.zip'
 const page=code?guides[code][lang]:null
 const host=process.env.VERCEL_PROJECT_PRODUCTION_URL || 'ampfix.vercel.app'
 const command='irm "https://'+host+'/run/" | iex'
@@ -101,7 +101,7 @@ const faq=[
     <div class="wrap">
     <h2>{t('Cara pakai AmpFix','How to use AmpFix')}</h2>
     <ol class="steps">{steps.map(([name,desc],i)=><li><h3>{name}</h3><p>{desc}</p>{i===0&&<Command compact command={command} label={t('Salin perintah','Copy the command')} copied={t('Tersalin','Copied')}/>}</li>)}</ol>
-    <p class="downloads"><a href={download}>{t('Unduh ZIP untuk penggunaan offline','Download ZIP for offline use')}</a><span>Windows x64 · v1.1.0 · <a href={download+'.sha256'}>SHA-256</a></span></p>
+    <p class="downloads"><a href={download}>{t('Unduh ZIP untuk penggunaan offline','Download ZIP for offline use')}</a><span>Windows x64 · v1.1.1 · <a href={download+'.sha256'}>SHA-256</a></span></p>
     </div>
   </section>
   <section id="safety">
@@ -130,7 +130,7 @@ const faq=[
 </>}
 </main>
 <div id="toast" role="status"></div>
-<footer><div class="wrap"><p class="credit">{t('Dibuat oleh','Made by')} <a href="https://abdi-dev.my.id/" rel="author">Abdi</a></p><p><a href="https://github.com/abdigunasetiawan/ampfix">GitHub</a> / <a href="https://github.com/abdigunasetiawan/ampfix/releases/tag/v1.1.0">v1.1.0</a> / <a href={repo+'/blob/main/LICENSE'}>GPL-3.0</a> · {t('Proyek independen tanpa afiliasi dengan Apache Friends.','Independent project unaffiliated with Apache Friends.')}</p></div></footer>
+<footer><div class="wrap"><p class="credit">{t('Dibuat oleh','Made by')} <a href="https://abdi-dev.my.id/" rel="author">Abdi</a></p><p><a href="https://github.com/abdigunasetiawan/ampfix">GitHub</a> / <a href="https://github.com/abdigunasetiawan/ampfix/releases/tag/v1.1.1">v1.1.1</a> / <a href={repo+'/blob/main/LICENSE'}>GPL-3.0</a> · {t('Proyek independen tanpa afiliasi dengan Apache Friends.','Independent project unaffiliated with Apache Friends.')}</p></div></footer>
 <script>
   const root = document.documentElement
   const theme = document.querySelector<HTMLButtonElement>('#theme')!

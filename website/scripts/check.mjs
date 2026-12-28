@@ -79,7 +79,7 @@ try {
     console.log('OK',w)
   }
   await page.goto(base+'/')
-  for(const suffix of ['','.sha256'])assert.equal(await page.locator('a[href="https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.0/ampfix-windows-amd64.zip'+suffix+'"]').count(),1)
+  for(const suffix of ['','.sha256'])assert.equal(await page.locator('a[href="https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.1/ampfix-windows-amd64.zip'+suffix+'"]').count(),1)
   assert.equal(await page.locator('#command-text').textContent(),'irm "https://ampfix.vercel.app/run/" | iex')
   await page.emulateMedia({reducedMotion:'no-preference'})
   await page.clock.install()

@@ -2,10 +2,7 @@
 import '@fontsource-variable/dm-sans'
 import '@fontsource/ibm-plex-mono/500.css'
 import '../style.css'
-import win from '@tabler/icons/outline/brand-windows.svg?raw'
-import play from '@tabler/icons/outline/player-play.svg?raw'
 import arrow from '@tabler/icons/outline/arrow-right.svg?raw'
-import close from '@tabler/icons/outline/x.svg?raw'
 import { guides, type Code, type Language } from '../guides'
 export function getStaticPaths(){
   return [
@@ -31,9 +28,10 @@ const sections=[
   ['faq','FAQ']
 ]
 const steps=[
-  [t('Salin perintah di atas','Copy the command above'),t('Buka PowerShell dari menu Start Windows.','Open PowerShell from the Windows Start menu.')],
-  [t('Tempel lalu tekan Enter','Paste and press Enter'),t('Perintah mengunduh ZIP v1.0.0, memeriksa SHA-256 dan membuka AmpFix dari folder sementara. Pilih bahasa saat diminta.','The command downloads the v1.0.0 ZIP, checks SHA-256 and opens AmpFix from a temporary folder. Choose your language if prompted.')],
-  [t('Pilih 1 untuk memeriksa XAMPP','Choose 1 to check XAMPP'),t('Tekan Enter. Jika muncul kode masalah, cari kodenya di panduan di bawah ini.','Press Enter. If you see an error code, look it up in the guides below.')]
+  [t('Salin perintah','Copy the command'),t('Klik Salin atau ketik perintah di PowerShell.','Click Copy or type the command in PowerShell.')],
+  [t('Jalankan di PowerShell','Run in PowerShell'),t('Tekan Enter. Pilih bahasa saat diminta.','Press Enter. Choose your language if prompted.')],
+  [t('Pilih fungsi','Choose an option'),t('Mulai dari menu 1 untuk memeriksa XAMPP.','Start with option 1 to check XAMPP.')],
+  [t('Baca hasilnya','Read the results'),t('Ikuti saran di layar atau cari panduan sesuai kode.','Follow the on-screen advice or look up the issue code.')]
 ]
 const faq=[
   [t('Apa yang perlu saya instal?','What do I need to install?'),t('Siapkan XAMPP di Windows x64. Setelah diekstrak, AmpFix bisa langsung dibuka tanpa instalasi tambahan atau koneksi internet.','You need XAMPP on Windows x64. Once extracted, AmpFix runs offline without additional installation.')],
@@ -42,17 +40,18 @@ const faq=[
   [t('Bagaimana cara membatalkan perubahan?','How do I undo a change?'),t('Pilih menu 4 untuk memulihkan pengaturan Apache, 8 untuk PHP, atau B untuk HTTPS dan phpMyAdmin. Setelah itu, mulai ulang Apache melalui XAMPP Control Panel.','Choose option 4 to restore Apache settings, 8 for PHP or B for HTTPS and phpMyAdmin. Then restart Apache from the XAMPP Control Panel.')],
   [t('Bagaimana cara mengganti bahasa?','How do I change the language?'),t('Pilih menu 6 di AmpFix. Pilihan bahasa di situs ini hanya berlaku untuk halaman web.','Choose option 6 in AmpFix. The language switch on this site only affects the website.')]
 ]
-const demo=[
-  ['AmpFix  /  XAMPP', t('Kamu ingin membuka tugas di localhost, tapi Apache gagal menyala. Coba periksa XAMPP.','You want to open your project on localhost, but Apache won’t start. Check XAMPP first.'),t('1  Periksa XAMPP','1  Check XAMPP')],
-  ['AP001  /  Apache', t('Port 80 sudah dipakai nginx.exe. Apache perlu port lain agar kedua aplikasi bisa berjalan bersama.','Port 80 is in use by nginx.exe. Apache needs another port so both apps can run together.'),t('2  Ganti port Apache','2  Change Apache port')],
-  ['HTTP  80 → 8080',t('Port 8080 tersedia. AmpFix akan mencadangkan pengaturan Apache sebelum mengubahnya. Lanjutkan?','Port 8080 is free. AmpFix will back up the Apache settings before changing them. Continue?'),t('Ya, gunakan 8080','Yes, use 8080')],
-  [t('Port berhasil diganti','Port changed'),t('Mulai ulang Apache di XAMPP Control Panel, lalu buka http://localhost:8080/ di browser.','Restart Apache in the XAMPP Control Panel, then open http://localhost:8080/ in your browser.'),t('Ulangi demo','Replay demo')]
-]
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
   <meta charset="utf-8"/>
+  <script is:inline>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)')
+    let theme
+    try { theme = localStorage.getItem('ampfix-theme') } catch {}
+    document.documentElement.dataset.theme = theme === 'dark' || theme === 'light'
+      ? theme : systemTheme.matches ? 'dark' : 'light'
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <link rel="icon" href={base+'mark.png'}/>
   <title>{page?code+' | '+page[0]+' | AmpFix':t('AmpFix | Periksa dan perbaiki XAMPP di Windows','AmpFix | Check and fix XAMPP on Windows')}</title>
@@ -63,7 +62,12 @@ const demo=[
   <div class="wrap top">
     <a class="brand" href={home}><img width="32" height="32" src={base+'mark.png'} alt=""/>AmpFix</a>
     <nav>{sections.map(([key,label])=><a href={code?home+'#'+key:'#'+key}>{label}</a>)}</nav>
+    <div class="prefs">
+    <button type="button" id="theme" class="icon-button" aria-label={t('Tema gelap','Dark theme')} aria-pressed="false">
+      <span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span>
+    </button>
     <div class="lang">{['id','en'].map(l=><a data-lang lang={l} aria-label={l==='en'?'English':'Bahasa Indonesia'} aria-current={lang===l?'page':undefined} href={base+l+'/'+(code?'errors/'+code+'/':'')}>{l.toUpperCase()}</a>)}</div>
+    </div>
   </div>
 </header>
 <main>
@@ -75,28 +79,44 @@ const demo=[
   <ol>{page.slice(2).map(step=><li>{step}</li>)}</ol>
   <a class="btn" href={home+'#start'}>{sections[0][1]} AmpFix <span aria-hidden="true" set:html={arrow}/></a>
 </article>:<>
-  <section class="hero" style={'--meadow:url('+base+'meadow.png)'}>
-    <div class="wrap stage">
-      <div class="pitch">
-        <h1>{t('XAMPP error?','XAMPP error?')}<br/><em>{t('Yuk, cek dulu.','Let’s check.')}</em></h1>
-        <p>{intro}</p>
-        <div class="actions">
-          <button class="btn" id="copy"><span aria-hidden="true" set:html={win}/>{t('Salin perintah','Copy command')}</button>
-          <button class="btn ghost" id="open"><span aria-hidden="true" set:html={play}/>{t('Coba demo','Try demo')}</button>
+  <section class="hero wrap">
+    <h1>{t('XAMPP gagal jalan?', 'XAMPP won’t start?')}<br/><em>{t('Cek penyebabnya.', 'Find out why.')}</em></h1>
+    <p class="intro">{intro}</p>
+    <div class="command">
+      <div class="command-bar"><span><b aria-hidden="true">›_</b> PowerShell</span><button type="button" id="copy" data-copied={t('Tersalin','Copied')}>{t('Salin','Copy')}</button></div>
+      <code id="command-text" tabindex="0">{command}</code>
+    </div>
+    <p id="feedback" role="status">{t('Jalankan di PowerShell pada Windows x64.','Run in PowerShell on Windows x64.')}</p>
+    <figure class="walkthrough">
+      <div class="laptop" aria-hidden="true">
+        <div class="lid">
+          <span class="camera"></span>
+          <div class="screen">
+            <div class="window xampp">
+              <div class="window-title"><strong class="xampp-mark">X</strong>XAMPP Control Panel</div>
+              <div class="module"><strong>Apache</strong><span>Start</span></div>
+              <div class="module"><strong>MySQL</strong><span>Start</span></div>
+              <div class="xampp-log"><span>[Apache]</span> Error: Apache shutdown unexpectedly.</div>
+            </div>
+            <div class="window ampfix">
+              <div class="window-title"><strong class="ps-mark">›_</strong>PowerShell</div>
+              <div class="frames">
+                <div class="frame" data-frame hidden><code>PS&gt; {command}</code><p>{t('Mengunduh dan memeriksa AmpFix…','Downloading and verifying AmpFix…')}</p></div>
+                <div class="frame" data-frame hidden><b>AmpFix / XAMPP</b><p class="terminal-selection">› 1 {t('Periksa XAMPP','Check XAMPP')}</p><p>2 {t('Ganti port Apache','Change Apache port')}</p></div>
+                <div class="frame" data-frame><b class="issue">AP001 · {t('Port Apache dipakai','Apache port in use')}</b><p>{t('Port 80 dipakai nginx.exe.','Port 80 is in use by nginx.exe.')}</p><p>{t('Pilih 2 untuk meninjau port lain.','Choose 2 to review another port.')}</p></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <p id="feedback" aria-live="polite">{t('PowerShell di Windows x64','For PowerShell on Windows x64')}</p>
-        <details id="source" open><summary>{t('Perintah PowerShell','PowerShell command')}</summary><textarea readonly aria-label="AmpFix command" rows="2">{command}</textarea></details>
+        <div class="deck"></div>
       </div>
-      <img alt="" src={base+'buddy.png'} width="128" height="116" class="buddy"/>
-    </div>
+      <figcaption><span>{t('Contoh alur saat Apache gagal jalan','Example walkthrough for an Apache startup error')}</span><button type="button" id="motion" hidden data-pause={t('Jeda animasi','Pause animation')} data-play={t('Putar animasi','Play animation')}>{t('Jeda animasi','Pause animation')}</button></figcaption>
+    </figure>
   </section>
-  <section id="start" class="wrap split">
-    <div>
-      <h2>{t('Baru pertama kali?','First time here?')}</h2>
-      <p>{t('Pakai tombol panah atau ketik pilihan, lalu tekan Enter.','Use the arrow keys or type a shortcut, then press Enter.')}</p>
-      <small><a href={download} download>{t("Unduh ZIP untuk penggunaan offline","Download ZIP for offline use")}</a><br/>Windows x64 · 1.0.0 · <a href={download+'.sha256'} download>SHA-256</a></small>
-    </div>
-    <ol>{steps.map(([name,desc])=><li><h3>{name}</h3><p>{desc}</p></li>)}</ol>
+  <section id="start" class="wrap getting-started">
+    <h2>{t('Cara pakai AmpFix','How to use AmpFix')}</h2>
+    <ol class="steps">{steps.map(([name,desc])=><li><h3>{name}</h3><p>{desc}</p></li>)}</ol>
+    <p class="downloads"><a href={download}>{t('Unduh ZIP untuk penggunaan offline','Download ZIP for offline use')}</a><span>Windows x64 · v1.0.0 · <a href={download+'.sha256'}>SHA-256</a></span></p>
   </section>
   <section id="guides">
     <div class="wrap">
@@ -108,50 +128,92 @@ const demo=[
     <h2>{t('Sering ditanyakan','Common questions')}</h2>
     <div>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
-  <dialog aria-labelledby="demo-title">
-    <div class="bar">
-      <strong id="demo-title">AmpFix / Demo</strong>
-      <button id="close" aria-label={t('Tutup','Close')}><span aria-hidden="true" set:html={close}/></button>
-    </div>
-    <div aria-live="polite">
-      {demo.map(([title,desc,label],i)=><div hidden={i!==0} class="scene">
-        <code>{title}</code><p>{desc}</p>
-        <button class="btn">{label}<span aria-hidden="true" set:html={arrow}/></button>
-      </div>)}
-    </div>
-    <small>{t('Simulasi ini tidak mengubah pengaturan komputermu.','This demo leaves your computer settings unchanged.')}</small>
-  </dialog>
 </>}
 </main>
 <footer><div class="wrap"><a href="https://github.com/abdigunasetiawan/ampfix">GitHub</a> / <a href="https://github.com/abdigunasetiawan/ampfix/releases/tag/v1.0.0">v1.0.0</a> · {t('Proyek independen tanpa afiliasi dengan Apache Friends.','Independent project unaffiliated with Apache Friends.')}</div></footer>
 <script>
-  document.querySelector('#copy')?.addEventListener('click',async()=>{
-    const field=document.querySelector<HTMLTextAreaElement>('#source textarea')!
-    const id=document.documentElement.lang==='id'
-    const status=document.querySelector('#feedback')!
+  const root = document.documentElement
+  const theme = document.querySelector<HTMLButtonElement>('#theme')!
+  const system = matchMedia('(prefers-color-scheme: dark)')
+  let manualTheme = false
+  try { manualTheme = ['light', 'dark'].includes(localStorage.getItem('ampfix-theme') || '') } catch {}
+
+  function setTheme(value: string) {
+    root.dataset.theme = value
+    theme.setAttribute('aria-pressed', String(value === 'dark'))
+  }
+
+  setTheme(root.dataset.theme || 'light')
+  theme.addEventListener('click', () => {
+    const value = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    setTheme(value)
+    manualTheme = true
+    try { localStorage.setItem('ampfix-theme', value) } catch {}
+  })
+  system.addEventListener('change', event => {
+    if (!manualTheme) setTheme(event.matches ? 'dark' : 'light')
+  })
+
+  const copy = document.querySelector<HTMLButtonElement>('#copy')
+  const command = document.querySelector<HTMLElement>('#command-text')
+  const feedback = document.querySelector('#feedback')
+  copy?.addEventListener('click', async () => {
+    if (!command || !feedback) return
+    const isId = root.lang === 'id'
     try {
-      await navigator.clipboard.writeText(field.value)
-      status.textContent=id?'Tersalin! Tempel di PowerShell, lalu tekan Enter.':'Copied! Paste into PowerShell and press Enter.'
+      await navigator.clipboard.writeText(command.textContent || '')
+      copy.textContent = copy.dataset.copied || ''
+      feedback.textContent = isId ? 'Tempel di PowerShell, lalu tekan Enter.' : 'Paste into PowerShell and press Enter.'
     } catch {
-      document.querySelector<HTMLDetailsElement>('#source')!.open=true
-      field.select()
-      status.textContent=id?'Tekan Ctrl+C untuk menyalin.':'Press Ctrl+C to copy.'
+      command.focus()
+      const range = document.createRange()
+      range.selectNodeContents(command)
+      const selection = window.getSelection()
+      selection?.removeAllRanges()
+      selection?.addRange(range)
+      feedback.textContent = isId ? 'Tekan Ctrl+C untuk menyalin.' : 'Press Ctrl+C to copy.'
     }
   })
 
-  document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach(a=>{
-    a.onclick=()=>{a.hash=location.hash}
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach(link => {
+    link.addEventListener('click', () => { link.hash = location.hash })
   })
-  const modal=document.querySelector('dialog')
-  if(modal){
-    const scenes=Array.from(modal.querySelectorAll<HTMLElement>('.scene'))
-    function show(index:number){
-      scenes.forEach((s,i)=>s.hidden=i!==index)
-      scenes[index].querySelector('button')?.focus()
+
+  const motion = document.querySelector<HTMLButtonElement>('#motion')
+  const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-frame]'))
+  if (motion && frames.length) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const durations = [3200, 3000, 5200]
+    let index = 0
+    let timer: number | undefined
+    let playing = false
+
+    function showFrame(next: number) {
+      index = next
+      frames.forEach((frame, i) => { frame.hidden = i !== index })
     }
-    document.getElementById('open')!.onclick=()=>{modal.showModal();show(0)}
-    document.getElementById('close')!.onclick=()=>modal.close()
-    scenes.forEach((s,i)=>s.querySelector('button')!.onclick=()=>show((i+1)%scenes.length))
+
+    function schedule() {
+      timer = window.setTimeout(() => {
+        showFrame((index + 1) % frames.length)
+        schedule()
+      }, durations[index])
+    }
+
+    function toggle(play: boolean) {
+      window.clearTimeout(timer)
+      playing = play
+      motion!.textContent = (play ? motion!.dataset.pause : motion!.dataset.play) || ''
+      if (play) schedule()
+    }
+
+    motion.hidden = false
+    if (reduced.matches) toggle(false)
+    else { showFrame(0); toggle(true) }
+    motion.addEventListener('click', () => toggle(!playing))
+    reduced.addEventListener('change', event => {
+      if (event.matches) { toggle(false); showFrame(frames.length - 1) }
+    })
   }
 </script>
 </body>

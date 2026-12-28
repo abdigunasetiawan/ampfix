@@ -126,7 +126,7 @@ func reportData(findings []doctor.Finding, lang string) string {
 	}
 	for _, f := range findings {
 		switch f.Code {
-		case "AP001", "AP002", "AP003", "AP004", "AP010", "AP011", "MY001", "MY002", "MY003", "MY010", "PH001", "PH002", "PM001", "PM002", "SYS001", "SYS002", "SYS003", "PMA-OK", "PHP-OK", "Apache-OK", "MySQL-OK":
+		case "AP001", "AP002", "AP003", "AP004", "AP010", "AP011", "MY001", "MY002", "MY003", "MY010", "PH001", "PH002", "PM001", "PM002", "SYS001", "SYS002", "SYS003", "XC001", "PMA-OK", "PHP-OK", "Apache-OK", "MySQL-OK":
 			level := map[string]string{"ok": "OK", "warn": "PERIKSA", "error": "MASALAH"}[f.Level]
 			if lang == "en" {
 				level = map[string]string{"ok": "OK", "warn": "CHECK", "error": "ERROR"}[f.Level]

@@ -11,7 +11,9 @@ import (
 type option struct{ key, id, en string }
 
 var choices = []option{
-	{"1", "Periksa XAMPP (mulai di sini)", "Check XAMPP (start here)"},
+	{"A", "Periksa dan perbaiki otomatis (mulai di sini)", "Check and fix automatically (start here)"},
+	{"1", "Periksa saja, tanpa mengubah", "Check only, no changes"},
+	{"Q", "Perbaiki error saat Quit XAMPP (XC001)", "Fix the XAMPP Quit error (XC001)"},
 	{"2", "Ganti port Apache (AP001)", "Change Apache port (AP001)"},
 	{"S", "Ganti port HTTPS (AP002)", "Change HTTPS port (AP002)"},
 	{"P", "Samakan port phpMyAdmin (PM002)", "Match phpMyAdmin port (PM002)"},
@@ -21,7 +23,7 @@ var choices = []option{
 	{"3", "Cadangkan pengaturan Apache", "Back up Apache settings"},
 	{"4", "Pulihkan pengaturan Apache", "Restore Apache settings"},
 	{"8", "Pulihkan pengaturan PHP", "Restore PHP settings"},
-	{"B", "Batalkan perubahan HTTPS atau phpMyAdmin", "Undo HTTPS or phpMyAdmin changes"},
+	{"B", "Batalkan perubahan HTTPS, MySQL, phpMyAdmin, atau izin Quit", "Undo HTTPS, MySQL, phpMyAdmin or Quit changes"},
 	{"5", "Pilih folder XAMPP", "Choose XAMPP folder"},
 	{"6", "Bahasa / Language", "Bahasa / Language"},
 	{"0", "Keluar", "Exit"},

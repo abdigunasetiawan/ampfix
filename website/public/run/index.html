@@ -1,8 +1,8 @@
 # AmpFix for Windows x64. Run from PowerShell.
 & {
     $ErrorActionPreference = 'Stop'
-    $url = 'https://github.com/abdigunasetiawan/ampfix/releases/download/v1.0.0/ampfix-windows-amd64.zip'
-    $expected = 'b8060016882f4f61a9c4aeacb56f5924921b43ccc83395f995126914a1f79a28'
+    $url = 'https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.0/ampfix-windows-amd64.zip'
+    $expected = '7980df41f0644351638e26be39887697c9f74c4fea23fd6fa4af4d6f70240871'
     $temp = [IO.Path]::GetTempPath()
     $dir = [IO.Path]::Combine($temp, 'AmpFix-' + [guid]::NewGuid().ToString('N'))
     $zip = [IO.Path]::Combine($dir, 'ampfix.zip')
@@ -10,7 +10,7 @@
     $exe = [IO.Path]::Combine($app, 'ampfix.exe')
     [void][IO.Directory]::CreateDirectory($dir)
     try {
-        Write-Host 'AmpFix 1.0.0 | Downloading and verifying...'
+        Write-Host 'AmpFix 1.1.0 | Downloading and verifying...'
         $ProgressPreference = 'SilentlyContinue'
         Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
         $sha = [Security.Cryptography.SHA256]::Create()
@@ -22,7 +22,7 @@
         [IO.Compression.ZipFile]::ExtractToDirectory($zip, $app)
         & $exe
     } finally {
-        foreach ($file in @($zip, $exe, [IO.Path]::Combine($app,'START.txt'))) {
+        foreach ($file in @($zip, $exe, [IO.Path]::Combine($app,'START.txt'), [IO.Path]::Combine($app,'LICENSE.txt'))) {
             if ([IO.File]::Exists($file)) { [IO.File]::Delete($file) }
         }
         foreach ($folder in @($app, $dir)) {

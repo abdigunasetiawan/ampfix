@@ -1,0 +1,69 @@
+---
+// Visitors paste this prompt into their own AI assistant. Keep it neutral: it must
+// ask for evidence, never tell the assistant what to conclude.
+import copy from '@tabler/icons/outline/copy.svg?raw'
+import check from '@tabler/icons/outline/check.svg?raw'
+// Official logos. OpenAI's is black or white, so it follows the text colour.
+import openai from './openai.svg?url'
+import claude from './claude.svg?url'
+import gemini from './gemini.svg?url'
+const {lang,command,site,repo} = Astro.props as {lang:'id'|'en',command:string,site:string,repo:string}
+const t=(id:string,en:string)=>lang==='id'?id:en
+const prompt=t(`Saya ingin tahu apakah AmpFix aman sebelum menjalankannya di komputer saya. Tolong periksa sumber di bawah. Jangan jalankan apa pun dan jangan langsung percaya klaim di website atau README.
+
+Repo GitHub: ${repo}
+Website: ${site}/
+Skrip peluncur: ${site}/run/
+Perintah PowerShell: ${command}
+
+Tolong jawab:
+1. Apa yang dilakukan perintah ini, langkah demi langkah?
+2. Apakah skrip di website sama dengan website/public/run/index.html di repo?
+3. File apa yang diunduh dan dari mana? Apakah SHA-256 di skrip cocok dengan berkas .sha256 di halaman rilis GitHub? Bisakah dipastikan ampfix.exe dibuat dari kode di repo?
+4. Lihat folder cli. Berkas dan izin Windows apa saja yang bisa diubah? Adakah kode yang mengirim data ke internet, mengambil kata sandi, menghapus data, atau tetap berjalan di latar belakang?
+5. Kenapa perlu dijalankan sebagai administrator, dan apa risikonya?
+
+Sebutkan berkas dan baris kode sebagai bukti. Jika ada tautan yang tidak bisa dibuka atau hal yang tidak bisa dipastikan, katakan terus terang. Akhiri dengan kesimpulan: aman, perlu hati-hati, atau jangan dijalankan, beserta alasannya.`,
+`I want to know whether AmpFix is safe before running it on my computer. Please review the sources below. Do not run anything, and do not take claims on the website or in the README at face value.
+
+GitHub repo: ${repo}
+Website: ${site}/
+Launcher script: ${site}/run/
+PowerShell command: ${command}
+
+Please answer:
+1. What does this command do, step by step?
+2. Is the script on the website the same as website/public/run/index.html in the repo?
+3. Which file is downloaded, and from where? Does the SHA-256 in the script match the .sha256 file on the GitHub release page? Can you confirm that ampfix.exe was built from the code in the repo?
+4. Look in the cli folder. Which files and Windows permissions can it change? Does any code send data to the internet, collect passwords, delete data or keep running in the background?
+5. Why does it need administrator rights, and what are the risks?
+
+Cite files and lines of code as evidence. If you cannot open a link or confirm something, say so plainly. End with a verdict: safe, use caution or do not run, with your reasons.`)
+const text=encodeURIComponent(prompt)
+// ChatGPT and Claude read the prompt from the URL. Gemini has no such parameter,
+// so every link also copies the prompt and the visitor can paste it.
+const assistants=[
+  ['ChatGPT','https://chatgpt.com/?prompt='+text,openai],
+  ['Claude','https://claude.ai/new?q='+text,claude],
+  ['Gemini','https://gemini.google.com/app',gemini]
+]
+---
+<div class="safety">
+  <div>
+    <h2>{t('Cek dulu sebelum menjalankan','Check it before you run it')}</h2>
+    <p>{t('AmpFix open source dengan lisensi GPL-3.0. Siapa saja bisa melihat kode dan skrip peluncurnya di GitHub.','AmpFix is open source under GPL-3.0. Anyone can read the code and its launcher script on GitHub.')}</p>
+    <p>{t('Buka prompt ini di ChatGPT, Claude, atau Gemini untuk memeriksa repo, website, dan perintah irm.','Open this prompt in ChatGPT, Claude or Gemini to review the repo, the website and the irm command.')}</p>
+    <p>{t('AI bisa keliru atau gagal membuka tautan. Jika begitu, buka skripnya dan tempel isinya ke chat.','AI can be wrong or fail to open a link. If that happens, open the script and paste its contents into the chat.')}</p>
+    <p class="safety-links"><a href={repo}>{t('Lihat kode di GitHub','View the code on GitHub')}</a><a href={repo+'/blob/main/website/public/run/index.html'}>{t('Lihat skrip irm','View the irm script')}</a></p>
+  </div>
+  <div class="prompt">
+    <pre tabindex="0"><code id="prompt-text">{prompt}</code></pre>
+    <div class="prompt-bar">
+      <div class="assistants"><span>{t('Buka di','Open in')}</span>{assistants.map(([name,url,icon])=><a href={url} target="_blank" rel="noopener noreferrer" data-copy="prompt-text">{name==='ChatGPT'?<i class="openai" style={`--logo:url("${icon}")`} aria-hidden="true"/>:<img src={icon} width="20" height="20" alt=""/>}{name}</a>)}</div>
+      <button type="button" class="copy" data-target="prompt-text" data-label={t('Salin prompt','Copy prompt')} data-copied={t('Tersalin','Copied')} data-message={t('Prompt tersalin. Tempel ke ChatGPT, Claude, atau Gemini.','Prompt copied. Paste it into ChatGPT, Claude or Gemini.')}>
+        <span class="copy-icon" aria-hidden="true" set:html={copy}/><span class="check-icon" aria-hidden="true" set:html={check}/><span class="copy-text">{t('Salin prompt','Copy prompt')}</span>
+      </button>
+    </div>
+    <p class="prompt-note">{t('Prompt ikut tersalin saat kamu membuka salah satunya. Jika kolom chat masih kosong, seperti di Gemini, tekan Ctrl+V.','Opening one of these also copies the prompt. If the chat box is empty, as in Gemini, press Ctrl+V.')}</p>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+---
+// XAMPP Control Panel 3.3.0. Wording follows C:\xampp\src\xampp-control-panel.
+import Cursor from './Cursor.astro'
+import { visible } from './timeline'
+type Module = {from:string,to?:string,click?:string}
+export type Log = [from:number,time:string,module:string,text:string,error?:boolean]
+const {still,running,log,from='0',to,close,quit} = Astro.props as {
+  still:number,running:Record<string,Module>,log:Log[],from?:string,to?:string,close?:string,quit?:string
+}
+const details:Record<string,[string,string]>={Apache:['14320','80, 443'],MySQL:['9876','3306']}
+// Seconds between a log line and the last one, so the times can follow the visitor's clock.
+const seconds=(time:string)=>time.match(/\d+/g)!.reduce((sum,n)=>sum*60+Number(n),0)
+const last=Math.max(...log.map(([,time])=>seconds(time)))
+const at=(from:string,to?:string,name='')=>({'data-from':from,'data-to':to,class:name+(visible(from,to,still)?'':' off')})
+---
+<div {...at(from,to,'xampp')}>
+  <div class="xp-title"><i class="xp-icon"></i><span class="xp-caption">XAMPP Control Panel v3.3.0 &nbsp; [ Compiled: Apr 6th 2021 ]</span><span class="controls"><i>─</i><i>☐</i><i data-point={close}>✕{close&&<Cursor/>}</i></span></div>
+  <div class="xp-head"><i class="xp-icon"></i>XAMPP Control Panel v3.3.0</div>
+  <div class="xp-main">
+    <div class="xp-modules">
+      <div class="xp-row xp-labels"><span>Service</span><span>Module</span><span>PID(s)</span><span>Port(s)</span><span>Actions</span></div>
+      {['Apache','MySQL','FileZilla','Mercury','Tomcat'].map(name=>{
+        const run=running[name]
+        const on=(name?:string)=>at(run.from,run.to,name)
+        return <div class="xp-row">
+          <span class="xp-service"></span>
+          <span class="xp-name">{name}{run&&<b {...on('running')}>{name}</b>}</span>
+          <span>{run&&<span {...on()}>{details[name][0]}</span>}</span>
+          <span>{run&&<span {...on()}>{details[name][1]}</span>}</span>
+          <span class="xp-button" data-point={run?.click}>Start{run&&<b {...on('xp-button')}>Stop</b>}{run?.click&&<Cursor/>}</span>
+          <span class="xp-button disabled">Admin{run&&<b {...on('xp-button')}>Admin</b>}</span>
+          <span class="xp-button">Config</span><span class="xp-button">Logs</span>
+        </div>
+      })}
+    </div>
+    <div class="xp-side">{['Config','Netstat','Shell','Explorer','Services','Help','Quit'].map(name=><span class="xp-button" data-point={name==='Quit'?quit:undefined}>{name}{name==='Quit'&&quit&&<Cursor/>}</span>)}</div>
+  </div>
+  <div class="xp-log">{log.map(([from,time,module,text,error])=><p class:list={{error,off:from>still}} data-from={from}><span data-ago={last-seconds(time)}>{time}</span> &nbsp;<b>[{module}]</b> &nbsp;{text}</p>)}</div>
+</div>

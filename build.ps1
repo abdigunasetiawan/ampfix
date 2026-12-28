@@ -8,14 +8,16 @@ try {
     $exe = Join-Path $out ampfix.exe
     Push-Location cli
     try {
-        & $go test ./...
+        # One package at a time: a menu test runs a stand-in mysqld.exe, which the recovery tests must not see.
+        & $go test -p 1 ./...
         if ($LASTEXITCODE) {throw 'Tests failed'}
         & $go build -trimpath -ldflags '-s -w' -o $exe .
         if ($LASTEXITCODE) {throw 'Build failed'}
     } finally {Pop-Location}
     Copy-Item START.txt $out
+    Copy-Item LICENSE (Join-Path $out LICENSE.txt)
     $file = Join-Path $web 'ampfix-windows-amd64.zip'
-    Compress-Archive -Path $exe,release/START.txt -DestinationPath $file -Force
+    Compress-Archive -Path $exe,release/START.txt,release/LICENSE.txt -DestinationPath $file -Force
     $sum = (Get-FileHash $file).Hash.ToLowerInvariant()
     "$sum  ampfix-windows-amd64.zip" | Set-Content "$file.sha256" -Encoding ascii
     Write-Output $sum

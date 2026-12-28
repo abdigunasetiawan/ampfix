@@ -1,6 +1,6 @@
 # AmpFix untuk Windows x64
 
-Versi 1.0.0. Aplikasi pendamping XAMPP independen untuk praktikum. Panduan dua bahasa ada di [START.txt](START.txt).
+Versi 1.1.0. Aplikasi pendamping XAMPP independen untuk praktikum. Panduan dua bahasa ada di [START.txt](START.txt).
 
 [Website dan demo](https://ampfix.vercel.app/) · [English quick start](START.txt) · [Downloads](https://github.com/abdigunasetiawan/ampfix/releases)
 
@@ -12,7 +12,9 @@ Jalankan di PowerShell setelah memeriksa [skrip peluncur](website/public/run/ind
 irm "https://ampfix.vercel.app/run/" | iex
 ```
 
-Buka ampfix.exe dari [ZIP Windows x64](https://github.com/abdigunasetiawan/ampfix/releases/download/v1.0.0/ampfix-windows-amd64.zip) setelah diekstrak dengan klik dua kali. Gunakan panah atas/bawah atau tombol pilihan. Pilih bahasa, lalu ketik **1** dan tekan Enter. Pemeriksaan membaca status port, pengaturan, dan bagian akhir log terbaru. Jika Apache atau MySQL belum aktif, coba tombol Start di XAMPP Control Panel dulu.
+Buka ampfix.exe dari [ZIP Windows x64](https://github.com/abdigunasetiawan/ampfix/releases/download/v1.1.0/ampfix-windows-amd64.zip) setelah diekstrak dengan klik dua kali. Gunakan panah atas/bawah atau tombol pilihan. Pilih bahasa, lalu ketik **A** dan tekan Enter. AmpFix memeriksa Apache, MySQL, PHP, dan izin Quit, menampilkan daftar perbaikan, lalu memperbaikinya setelah kamu ketik YA sekali. Klik Start di XAMPP Control Panel dan tekan Enter di AmpFix untuk memeriksa lagi. Kerusakan data MySQL (MY003) tidak diperbaiki otomatis.
+
+Menu **1** memeriksa tanpa mengubah apa pun. Pemeriksaan membaca status port, pengaturan, dan bagian akhir log terbaru. Jika Apache atau MySQL belum aktif, coba tombol Start di XAMPP Control Panel dulu.
 
 | Kode | Langkah berikutnya |
 | --- | --- |
@@ -21,11 +23,12 @@ Buka ampfix.exe dari [ZIP Windows x64](https://github.com/abdigunasetiawan/ampfi
 | AP002 | Port HTTPS dipakai program lain. Tunjukkan nama aplikasinya ke asisten. |
 | AP002 | Pilih S, tinjau port HTTPS seperti 8443 lalu mulai ulang Apache. Sertifikat tidak diubah. |
 | PM002 | Mulai MySQL dari XAMPP lalu pilih P. Hanya konfigurasi satu server TCP lokal 127.0.0.1 yang didukung. |
-| MY001 | Cek apakah ada MySQL lain yang aktif. Jangan hapus berkas database. |
+| XC001 | Buka AmpFix sebagai administrator lalu pilih Q. Everyone mendapat izin penuh hanya untuk xampp-control.ini. |
+| MY001 | Cek apakah ada MySQL lain yang aktif. Menu A bisa memindahkan MySQL XAMPP ke port kosong mulai 3307 di mysql/bin/my.ini. Port database di proyek perlu disesuaikan sendiri. Jangan hapus berkas database. |
 | MY003 | Log menunjukkan kemungkinan masalah penyimpanan. Simpan data asli. Jika MySQL tidak bisa dijalankan, lihat menu 9 bersama asisten. |
 | PH001 | Jika tugas memerlukan MySQL, pilih menu 7. Baca perubahan dan ketik YA untuk mengaktifkan modul PHP. |
 
-Menu B membatalkan perubahan HTTPS atau port phpMyAdmin. Menu R menyimpan laporan TXT berisi versi, kode dan status di folder AmpFix-Reports pada profil Windows. Kirim hanya laporan itu ketika meminta bantuan. Menu 6 mengubah bahasa.
+Menu B membatalkan perubahan HTTPS, port MySQL, port phpMyAdmin, atau izin xampp-control.ini. Menu R menyimpan laporan TXT berisi versi, kode dan status di folder AmpFix-Reports pada profil Windows. Kirim hanya laporan itu ketika meminta bantuan. Menu 6 mengubah bahasa.
 
 ## Koneksi PHP ke MySQL
 
@@ -56,6 +59,8 @@ Jika MySQL berjalan normal, gunakan Ekspor di phpMyAdmin. Menu 9 ditujukan untuk
 Di PowerShell, jalankan dari folder hasil ekstraksi.
 
 ~~~powershell
+.\ampfix.exe fix --dry-run
+.\ampfix.exe fix
 .\ampfix.exe doctor --lang id
 .\ampfix.exe doctor --path D:\xampp --json
 .\ampfix.exe fix apache --port 8080 --dry-run
@@ -69,6 +74,9 @@ Di PowerShell, jalankan dari folder hasil ekstraksi.
 .\ampfix.exe mysql recover --ask-password
 .\ampfix.exe fix ssl --port 8443 --dry-run
 .\ampfix.exe fix phpmyadmin --dry-run
+.\ampfix.exe fix quit --dry-run
+.\ampfix.exe quit restore
+.\ampfix.exe mysql backup list
 .\ampfix.exe report
 .\ampfix.exe config set lang en
 ~~~
@@ -94,4 +102,13 @@ Buka [landing page lokal](http://127.0.0.1:4321/). Untuk pengujian browser gunak
 - XAMPP 8.1.25 portable Windows, konfigurasi dari arsip resmi. Diagnosis dan pratinjau HTTP diuji pada konfigurasi contoh. Pratinjau HTTPS memerlukan ServerRoot yang sesuai dengan lokasi ekstraksi.
 - XAMPP 8.2.12 Windows, instalasi lokal dengan PHP 8.4.25. Diagnosis dan pratinjau bersifat baca saja. Pengujian yang menulis memakai salinan dan data buatan.
 - PHP 8.2.12 dan 8.4.25, Apache 2.4.58, MariaDB 10.4.32. Jalankan tes integrasi database dari PowerShell 7 di direktori proyek dengan ./tests/recovery.ps1 -Executable (Resolve-Path release/ampfix.exe).Path. Hentikan layanan MariaDB milik sendiri lebih dahulu. Tes membuat instance sementara dari biner XAMPP lokal dan data sintetis.
+- Menu A, menu Q, dan pemindahan port MySQL diuji pada konfigurasi contoh, belum pada instalasi XAMPP asli.
 - GitHub Actions menguji CLI Windows pada push dan Vercel membangun situs dari folder website di cabang main. ZIP dan checksum di situs berasal dari GitHub Releases.
+
+## Lisensi
+
+Dibuat oleh [Abdi Guna Setiawan](https://abdi-dev.my.id/). Hak cipta © 2026 Abdi Guna Setiawan.
+
+AmpFix adalah perangkat lunak open source dengan lisensi [GPL-3.0](LICENSE). Kamu boleh memakai, mempelajari, mengubah, dan membagikannya. Jika membagikan versi turunannya, kode sumbernya harus ikut dibuka dengan lisensi yang sama. AmpFix disediakan tanpa jaminan.
+
+Nama dan logo XAMPP, Windows, PowerShell, ChatGPT, Claude, Gemini, serta merek lain di website adalah milik pemiliknya masing-masing dan tidak termasuk dalam lisensi ini.

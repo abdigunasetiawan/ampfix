@@ -14,7 +14,7 @@ import (
 	"ampfix/internal/repair"
 )
 
-const version = "1.0.0"
+const version = "1.1.0"
 
 type ui struct {
 	askPassword        bool
@@ -104,6 +104,7 @@ func (u *ui) missing() {
 func (u *ui) help() {
 	u.say("Klik dua kali ampfix.exe untuk menu. Mulai dengan 'doctor' untuk memeriksa tanpa mengubah berkas.", "Double-click ampfix.exe for the menu. Start with 'doctor' to check without changing files.")
 	for _, row := range [][3]string{
+		{"fix [--dry-run]", "Periksa dan perbaiki otomatis", "Check and fix automatically"},
 		{"doctor [--json]", "Periksa XAMPP", "Check XAMPP"},
 		{"fix apache --dry-run", "Lihat rencana perubahan port", "Preview port change"},
 		{"fix apache [--port 8080]", "Ganti port setelah konfirmasi", "Change port after confirmation"},
@@ -113,6 +114,10 @@ func (u *ui) help() {
 		{"ssl restore <id>", "Pulihkan port HTTPS", "Restore HTTPS port"},
 		{"phpmyadmin backup list", "Cadangan port phpMyAdmin", "phpMyAdmin backups"},
 		{"phpmyadmin restore <id>", "Pulihkan port phpMyAdmin", "Restore phpMyAdmin port"},
+		{"fix quit [--dry-run]", "Perbaiki error saat Quit XAMPP", "Fix the XAMPP Quit error"},
+		{"quit restore", "Batalkan izin Quit", "Undo the Quit permission"},
+		{"mysql backup list", "Cadangan port MySQL", "MySQL port backups"},
+		{"mysql restore <id>", "Pulihkan port MySQL", "Restore the MySQL port"},
 		{"report", "Simpan laporan tanpa log", "Save report without logs"},
 		{"mysql recover --ask-password", "Minta kata sandi root secara tersembunyi", "Prompt privately for root password"},
 		{"fix php [--dry-run]", "Aktifkan MySQLi dan PDO MySQL", "Enable MySQLi and PDO MySQL"},
@@ -171,6 +176,9 @@ func (u *ui) check(machine bool) int {
 			if u.interactive && v.Code == "PM002" {
 				message += u.t(" Pilih P untuk meninjau perubahan.", " Choose P to preview the change.")
 			}
+			if u.interactive && v.Code == "XC001" {
+				message += u.t(" Pilih Q untuk memperbaikinya.", " Choose Q to fix it.")
+			}
 			fmt.Fprintf(u.out, "\n  [%s] %s\n  %s\n", label, v.Code, message)
 		}
 	}
@@ -179,6 +187,9 @@ func (u *ui) check(machine bool) int {
 			u.say("\nPemeriksaan selesai. Tidak ada masalah yang terdeteksi.", "\nChecks complete. No issues detected.")
 		} else {
 			u.say("\nPerlu diperiksa: %d. Tidak ada berkas yang diubah.", "\nItems to check: %d. No files changed.", count)
+			if u.interactive && has(f, "AP001", "AP002", "MY001", "PM002", "PH001", "XC001") {
+				u.say("Pilih A di menu untuk memperbaikinya sekaligus.", "Choose A in the menu to fix them together.")
+			}
 		}
 	}
 	for _, v := range f {

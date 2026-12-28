@@ -1,6 +1,7 @@
 package doctor
 
 import (
+	"ampfix/internal/quitfix"
 	"context"
 	"os"
 	"os/exec"
@@ -28,6 +29,11 @@ func processPath(pid int) string {
 		return ""
 	}
 	return syscall.UTF16ToString(buf[:size])
+}
+
+func quitBlocked(root string) bool {
+	ok, err := quitfix.Writable(root)
+	return err == nil && !ok
 }
 
 func openPorts() listeners {

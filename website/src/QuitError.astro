@@ -1,0 +1,53 @@
+---
+// The dialog text comes from SaveSettings in XAMPP; terminal text from cli/quit.go.
+import Player from './Player.astro'
+import Xampp, { type Log } from './Xampp.astro'
+import Cursor from './Cursor.astro'
+import Taskbar from './Taskbar.astro'
+import { menu } from './menu'
+import { visible } from './timeline'
+const {lang,label} = Astro.props as {lang:'id'|'en',label:string}
+const t=(id:string,en:string)=>lang==='id'?id:en
+const still=11500
+const at=(from:string,to?:string,name='')=>({'data-from':from,'data-to':to,class:name+(visible(from,to,still)?'':' off')})
+const log:Log[]=[
+  [0,'11:58:31 AM','mysql','Attempting to stop MySQL app...'],[0,'11:58:31 AM','mysql','Status change detected: stopped'],
+  [0,'11:58:33 AM','Apache','Attempting to stop Apache app...'],[0,'11:58:33 AM','Apache','Status change detected: stopped']
+]
+---
+<Player lang={lang} label={label} end={17000} still={still}>
+  <div class="desk compact" aria-hidden="true">
+    <Xampp still={still} running={{}} log={log} from="0,12400" to="1700,14700" quit="500,1400,1700 13000,14200,14700"/>
+    <div {...at('1900','4300','dialog')}>
+      <div class="xp-title">Error<span class="controls"><i>✕</i></span></div>
+      <div class="dialog-body"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#d13438"/><path d="m8 8 8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><p>Error: Cannot create file "C:\xampp\xampp-control.ini". Access is denied</p></div>
+      <div class="dialog-foot"><span class="xp-button" data-point="2700,3800,4300">OK<Cursor/></span></div>
+    </div>
+    <div {...at('4800','12200','terminal')}>
+      <div class="wt-bar"><span class="wt-tab"><i class="wt-icon"></i>Administrator: Windows PowerShell<i>✕</i></span><span class="wt-new">+ &nbsp;⌄</span><span class="controls"><i>─</i><i>☐</i><i>✕</i></span></div>
+      <div class="wt-body">
+        <div {...at('4800','7000')}>
+          <p><b class="cyan">&nbsp; AmpFix &nbsp; </b>1.1.0</p><p>&nbsp; C:\xampp</p>
+          <p>&nbsp; {t('Panah atas/bawah atau tombol pilihan, lalu Enter','Use arrows or a shortcut, then Enter')}</p><p>&nbsp;</p>
+          {menu.map(([key,id,en])=><p><span class:list={{reverse:key==='Q'}}>&nbsp;{key==='Q'?'>':<>&nbsp;</>} {key}&nbsp; {t(id,en)}&nbsp; </span></p>)}
+        </div>
+        <div {...at('7000','12200')}>
+          <p>{t('XAMPP menyimpan pengaturan ke xampp-control.ini saat Quit, tetapi Windows menolaknya.','XAMPP saves its settings to xampp-control.ini on Quit, but Windows blocks it.')}</p>
+          <p>{t('AmpFix akan memberi izin penuh (Full control) kepada Everyone hanya untuk berkas ini:','AmpFix will give Everyone Full control of this file only:')}</p>
+          <p>&nbsp; C:\xampp\xampp-control.ini</p>
+          <p>{t('Semua akun di komputer ini akan bisa mengubah berkas tersebut. Isinya tidak diubah.','Every account on this computer will be able to edit it. Its contents stay unchanged.')}</p>
+          <p>{t('Ketik YA lalu Enter untuk lanjut. Enter saja untuk batal.','Type YES to continue. Press Enter to cancel.')} <span data-type="8800,9200">{t('YA','YES')}</span></p>
+          <div {...at('9600','12200')}>
+            <p>{t('Izin tersimpan. Buka XAMPP Control Panel dan coba Quit lagi.','Permissions saved. Open XAMPP Control Panel and try Quit again.')}</p>
+            <p>{t('Untuk membatalkan, pilih menu B lalu 3.','To undo, choose option B, then 3.')}</p><p>&nbsp;</p>
+            <p>{t('Tekan Enter untuk kembali ke menu.','Press Enter to return to the menu.')} <span class="caret"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <Taskbar lang={lang} time="11:58 AM" terminal="4800" terminalEnd="12200" shown={['0,12400','1700,14700']}>
+      <span {...at('1900','4300','verdict wrong')}>✕ Error</span>
+      <span {...at('14700',undefined,'verdict right')}>✓ {t('Beres','Fixed')}</span>
+    </Taskbar>
+  </div>
+</Player>

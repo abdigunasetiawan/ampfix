@@ -9,7 +9,7 @@ import (
 )
 
 func TestNavigation(t *testing.T) {
-	for input, want := range map[string]string{"\r": "1", "\x1b[B\r": "2", "\x1b[A\r": "0", "s\r": "S", "p\r": "P", "r\r": "R", "9\r": "9", "\x03": "0"} {
+	for input, want := range map[string]string{"\r": "A", "\x1b[B\r": "1", "a\r": "A", "\x1b[A\r": "0", "s\r": "S", "p\r": "P", "r\r": "R", "q\r": "Q", "9\r": "9", "\x03": "0"} {
 		var b bytes.Buffer
 		u := ui{in: bufio.NewReader(strings.NewReader(input)), out: &b}
 		if u.navigate(choices) != want {

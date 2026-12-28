@@ -1,0 +1,98 @@
+---
+import './demo.css'
+// still: the frame shown when the visitor prefers reduced motion.
+const {lang,label,end,still=end} = Astro.props as {lang:'id'|'en',label:string,end:number,still?:number}
+const t=(id:string,en:string)=>lang==='id'?id:en
+---
+<div class="demo" data-still={still}>
+  <slot/>
+  <div class="player-bar" role="group" aria-label={label} hidden>
+    <button type="button" data-pause={t('Jeda animasi','Pause animation')} data-play={t('Putar animasi','Play animation')}>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="icon-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="icon-play" d="M5 2.5v15L17 10z"/></svg>
+    </button>
+    <input type="range" min="0" max={end} step="100" value={still} aria-label={t('Posisi animasi','Animation position')}/>
+  </div>
+</div>
+<script>
+  import { visible } from './timeline'
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const tick = 40
+
+  document.querySelectorAll<HTMLElement>('.demo').forEach(demo => {
+    const targets = Array.from(demo.querySelectorAll<HTMLElement>('[data-point]'), el => ({
+      el, clicks: el.dataset.point!.split(' ').map(click => click.split(',').map(Number))
+    }))
+    const typing = Array.from(demo.querySelectorAll<HTMLElement>('[data-type]'), el => ({
+      el, at: el.dataset.type!.split(',').map(Number), text: el.textContent || ''
+    }))
+    const parts = Array.from(demo.querySelectorAll<HTMLElement>('[data-from]'))
+    const bar = demo.querySelector<HTMLElement>('.player-bar')!
+    const button = bar.querySelector('button')!
+    const slider = bar.querySelector('input')!
+    const end = Number(slider.max)
+    let time = end
+    let timer: number | undefined
+    let playing = false
+    let inView = false
+
+    function render() {
+      slider.value = String(time)
+      slider.setAttribute('aria-valuetext', (time / 1000).toFixed(1) + ' / ' + (end / 1000).toFixed(1))
+      typing.forEach(({ el, at: [from, to], text }) => {
+        el.textContent = text.slice(0, Math.round(text.length * Math.min(1, Math.max(0, (time - from) / (to - from)))))
+      })
+      targets.forEach(({ el, clicks }) => {
+        el.classList.toggle('pointing', clicks.some(([from, , to]) => time >= from && time < to))
+        el.classList.toggle('pressed', clicks.some(([, press]) => time >= press && time < press + 300))
+      })
+      parts.forEach(part => {
+        part.classList.toggle('off', !visible(part.dataset.from!, part.dataset.to, time))
+      })
+    }
+
+    function run() {
+      window.clearInterval(timer)
+      if (playing && inView) timer = window.setInterval(() => {
+        time = time >= end ? 0 : Math.min(end, time + tick)
+        render()
+      }, tick)
+    }
+
+    function toggle(play: boolean) {
+      playing = play
+      bar.classList.toggle('paused', !play)
+      button.setAttribute('aria-label', (play ? button.dataset.pause : button.dataset.play) || '')
+      run()
+    }
+
+    function reset() {
+      time = reduced.matches ? Number(demo.dataset.still) : 0
+      render()
+      toggle(!reduced.matches)
+    }
+
+    bar.hidden = false
+    reset()
+    reduced.addEventListener('change', reset)
+    // A click anywhere pauses or plays, except one that starts on the slider.
+    let sliding = false
+    demo.addEventListener('pointerdown', event => { sliding = event.target === slider })
+    demo.addEventListener('click', event => {
+      if (event.target === slider || (sliding && event.detail > 0)) return
+      toggle(!playing)
+    })
+    // Hold the frame while dragging, then carry on if it was playing.
+    slider.addEventListener('input', () => {
+      window.clearInterval(timer)
+      time = Number(slider.value)
+      render()
+    })
+    slider.addEventListener('change', run)
+    slider.addEventListener('pointerup', run)
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      demo.classList.toggle('in-view', inView)
+      run()
+    }, { threshold: .2 }).observe(demo)
+  })
+</script>

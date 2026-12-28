@@ -1,0 +1,85 @@
+---
+import Player from './Player.astro'
+import Xampp, { type Log } from './Xampp.astro'
+import Cursor from './Cursor.astro'
+import Taskbar from './Taskbar.astro'
+import QuitError from './QuitError.astro'
+import { visible } from './timeline'
+const {lang,home} = Astro.props as {lang:'id'|'en',home:string}
+const t=(id:string,en:string)=>lang==='id'?id:en
+const at=(still:number,from:string,to?:string,name='')=>({'data-from':from,'data-to':to,class:name+(visible(from,to,still)?'':' off')})
+const mysql:Log[]=[[0,'11:42:10 AM','mysql','Attempting to start MySQL app...'],[0,'11:42:10 AM','mysql','Status change detected: running']]
+const apache:Log[]=[[0,'11:42:14 AM','Apache','Attempting to start Apache app...'],[0,'11:42:14 AM','Apache','Status change detected: running']]
+const many={still:10700,end:16500}
+const off={still:13500,end:16500}
+const openTray='8600'
+---
+<ol class="mistakes">
+  <li>
+    <div>
+      <h3>{t('Membuka XAMPP berkali-kali','Opening XAMPP again and again')}</h3>
+      <p>{t('Tombol X hanya menyembunyikan jendela XAMPP. Saat dibuka lagi, panel baru ikut berjalan.','The X button only hides the XAMPP window. Opening it again starts another panel.')}</p>
+      <p>{t('Cek ikon XAMPP di system tray. Klik kanan ikon yang berlebih, lalu pilih Quit sampai tersisa satu.','Look for XAMPP icons in the system tray. Right-click the extra ones and choose Quit until one is left.')}</p>
+    </div>
+    <Player lang={lang} label={t('Membuka XAMPP berkali-kali','Opening XAMPP again and again')} {...many}>
+      <div class="desk compact" aria-hidden="true">
+        <Xampp still={many.still} running={{Apache:{from:'0'},MySQL:{from:'0'}}} log={[...mysql,...apache]}
+          from="1200,4000,6800" to="2800,5600" close="1900,2600,2800 4700,5400,5600"/>
+        <Taskbar lang={lang} time="11:42 AM" xampp="200,1000,1300 3000,3800,4100 5800,6600,6900" more="7600,8400,8700" open={openTray} shown={['1200,4000,6800','2800,5600']}/>
+        <div {...at(many.still,openTray,undefined,'flyout')}>
+          <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.300 9 8 11 4.700-2 8-6 8-11V5z" fill="#f4f5f7"/><path d="M12 2v20c4.700-2 8-6 8-11V5z" fill="#b9c0cc"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-.500-10 6.500 6.500 0 0 1 12 1.500A4.300 4.300 0 0 1 18.500 19z" fill="#2f9bee"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"><path d="M8 11h8v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM9.500 11V4h5v7M11.500 7h1"/></svg>
+          <i class="xp-icon"></i>
+          <i {...at(many.still,'0','14400','xp-icon')} data-point="11900,12700,12900"><Cursor/></i>
+          <i {...at(many.still,'0','11700','xp-icon')} data-point="9000,9800,10000"><Cursor/></i>
+        </div>
+        <div {...at(many.still,'9900,12800','11700,14400','tray-menu')}>
+          <p>Show / Hide</p><hr/>
+          {['Apache','MySQL','FileZilla','Mercury','Tomcat'].map(name=><p>{name}<span>›</span></p>)}
+          <hr/><p data-point="10400,11400,11700 13300,14100,14400">Quit<Cursor/></p>
+        </div>
+      </div>
+    </Player>
+  </li>
+  <li>
+    <div>
+      <h3>{t('Mematikan komputer tanpa Quit','Shutting down without Quit')}</h3>
+      <p>{t('Menutup jendela XAMPP tidak menghentikan MySQL. Kalau komputer langsung dimatikan, data MySQL bisa rusak.','Closing the XAMPP window does not stop MySQL. Shutting down right away can damage MySQL data.')}</p>
+      <p>{t('Klik Stop di MySQL dan Apache, lalu klik Quit. Setelah itu, matikan komputer.','Click Stop next to MySQL and Apache, then click Quit. After that, shut down the computer.')}</p>
+      <p>{t('Muncul error saat klik Quit?','Error when you click Quit?')} <a href="#quit">{t('Lihat cara memperbaikinya','See how to fix it')}</a></p>
+    </div>
+    <Player lang={lang} label={t('Mematikan komputer tanpa Quit','Shutting down without Quit')} {...off}>
+      <div class="desk compact" aria-hidden="true">
+        <Xampp still={off.still} from="0,8800" to="1700,14200" close="500,1400,1700" quit="12600,13700,14200"
+          running={{Apache:{from:'0',to:'12000',click:'11000,11800,12300'},MySQL:{from:'0',to:'10400',click:'9400,10200,10700'}}}
+          log={[...mysql,...apache,
+            [10200,'11:58:31 AM','mysql','Attempting to stop MySQL app...'],[10400,'11:58:31 AM','mysql','Status change detected: stopped'],
+            [11800,'11:58:33 AM','Apache','Attempting to stop Apache app...'],[12000,'11:58:33 AM','Apache','Status change detected: stopped']]}/>
+        <Taskbar lang={lang} time="11:58 AM" start="2100,2900,3200" shown={['0,8800','1700,14200']}>
+          <span {...at(off.still,'0','8800','verdict wrong')}>✕ {t('Salah','Wrong')}</span>
+          <span {...at(off.still,'8800',undefined,'verdict right')}>✓ {t('Benar','Right')}</span>
+        </Taskbar>
+        <div {...at(off.still,'3100','6000','start-menu')}>
+          <p class="search-box">⌕ &nbsp;{t('Cari aplikasi, pengaturan, dan dokumen','Search for apps, settings, and documents')}</p>
+          <b>{t('Disematkan','Pinned')}</b>
+          <div class="pinned"><span><i class="xp-icon"></i>XAMPP</span><span><i class="wt-icon"></i>PowerShell</span></div>
+          <div class="account"><span>User</span>
+            <span class="power" data-point="3500,4300,4600">⏻<Cursor/></span>
+            <ul {...at(off.still,'4500','6000')}><li>{t('Tidur','Sleep')}</li><li data-point="4900,5700,6000">{t('Matikan','Shut down')}<Cursor/></li><li>{t('Mulai ulang','Restart')}</li></ul>
+          </div>
+        </div>
+        <div {...at(off.still,'6000','8800','shutdown')}><i></i>{t('Mematikan','Shutting down')}</div>
+      </div>
+    </Player>
+  </li>
+  <li id="quit">
+    <div>
+      <h3>{t('Error saat Quit XAMPP','Error when you quit XAMPP')}</h3>
+      <p>{t('Pesan “Access is denied” muncul karena XAMPP tidak punya izin menyimpan pengaturan ke xampp-control.ini.','“Access is denied” appears because XAMPP is not allowed to save its settings to xampp-control.ini.')}</p>
+      <p>{t('Buka AmpFix sebagai administrator, pilih menu Q, lalu ketik YA. AmpFix memberi izin penuh kepada Everyone hanya untuk berkas itu. Menu A juga memperbaiki izin ini.','Open AmpFix as administrator, choose option Q and type YES. AmpFix gives Everyone Full control of that file only. Option A fixes this too.')}</p>
+      <p><a href={home+'errors/XC001/'}>{t('Lihat panduan XC001','See the XC001 guide')}</a></p>
+    </div>
+    <QuitError lang={lang} label={t('Error saat Quit XAMPP','Error when you quit XAMPP')}/>
+  </li>
+</ol>

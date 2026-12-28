@@ -1,7 +1,8 @@
 {
   "name": "website",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "",
+  "license": "GPL-3.0-only",
   "scripts": {
     "build": "astro build",
     "dev": "astro dev",
@@ -12,7 +13,7 @@
   "author": "",
   "type": "module",
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/onest": "^6.0.1",
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "@tabler/icons": "^3.62.0",
     "astro": "^7.5.3"

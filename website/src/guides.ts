@@ -35,13 +35,15 @@ export const guides = {
     id: ['Port MySQL sudah dipakai', 'MySQL menyimpan data aplikasi. Jika ada dua layanan database yang memakai nomor port yang sama, salah satunya bisa gagal menyala.',
       'Buka AmpFix dan catat nama aplikasi serta nomor port yang muncul. Port bawaan MySQL biasanya 3306.',
       'Cek apakah kamu sudah menjalankan database lain, misalnya dari instalasi XAMPP kedua.',
-      'Jika itu layanan milikmu yang sudah tidak dipakai, hentikan dari panel aplikasi asalnya. Jika ragu, biarkan berjalan dan minta bantuan asisten praktikum.',
-      'Coba nyalakan MySQL dari XAMPP Control Panel. Jangan hapus atau timpa folder mysql/data.'],
+      'Jika itu layanan milikmu yang sudah tidak dipakai, hentikan dari panel aplikasi asalnya. Jika masih dipakai atau ragu, pilih menu A supaya AmpFix memindahkan MySQL XAMPP ke port lain, misalnya 3307.',
+      'Nyalakan MySQL dari XAMPP Control Panel, lalu tekan Enter di AmpFix untuk menyesuaikan phpMyAdmin. Ubah juga port database di proyekmu.',
+      'Untuk membatalkan perubahan, pilih B lalu 4. Jangan hapus atau timpa folder mysql/data.'],
     en: ['MySQL port already in use', 'MySQL stores your app data. If two database services share a port, one may fail to start.',
       'Open AmpFix and note the app name and port number. The default MySQL port is usually 3306.',
       'Check for another running database, for instance a second XAMPP installation.',
-      'If you own the other service and no longer need it, stop it from its own control panel. When unsure, leave it running and ask a lab assistant.',
-      'Start MySQL from the XAMPP Control Panel. Keep the mysql/data folder intact.']
+      'If you own the other service and no longer need it, stop it from its own control panel. If you still need it or are unsure, choose option A to move XAMPP MySQL to another port, such as 3307.',
+      'Start MySQL from the XAMPP Control Panel, then press Enter in AmpFix to match phpMyAdmin. Change the database port in your projects too.',
+      'To undo the change, choose B, then 4. Keep the mysql/data folder intact.']
   },
   MY003: {
     id: ['MySQL mencatat masalah penyimpanan', 'Catatan MySQL menunjukkan masalah saat membaca atau menulis data. Pesan lama juga bisa muncul, jadi cek waktu kejadiannya.',
@@ -66,6 +68,16 @@ export const guides = {
       'If your project uses MySQL, choose option 7. Check the XAMPP folder and review the modules to enable.',
       'Type YES to continue. AmpFix tests the modules and backs up php.ini before editing. Keep the backup ID.',
       'Restart Apache from XAMPP Control Panel. Try your project again. To undo the change, choose option 8 and select that backup ID.']
+  },
+  XC001: {
+    id: ['Error saat Quit XAMPP', 'XAMPP menyimpan pengaturan ke xampp-control.ini saat kamu klik Quit. Jika Windows tidak mengizinkannya, muncul pesan "Access is denied".',
+      'Buka PowerShell sebagai administrator, jalankan AmpFix, lalu pilih menu Q.',
+      'Periksa lokasi berkasnya, lalu ketik YA. AmpFix memberi izin penuh kepada Everyone hanya untuk xampp-control.ini. Semua akun di komputer itu bisa mengubah berkas tersebut.',
+      'Buka XAMPP Control Panel dan klik Quit lagi. Untuk membatalkan perubahan, pilih B lalu 3.'],
+    en: ['XAMPP shows an error on Quit', 'XAMPP saves its settings to xampp-control.ini when you click Quit. If Windows blocks that, you see an "Access is denied" message.',
+      'Open PowerShell as administrator, run AmpFix and choose option Q.',
+      'Check the file location and type YES. AmpFix gives Everyone Full control of xampp-control.ini only. Every account on that computer can then edit the file.',
+      'Open XAMPP Control Panel and click Quit again. To undo the change, choose B, then 3.']
   }
 } as const
 export type Language = 'en' | 'id'

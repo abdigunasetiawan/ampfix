@@ -1,0 +1,82 @@
+---
+import Player from './Player.astro'
+import Xampp, { type Log } from './Xampp.astro'
+import Cursor from './Cursor.astro'
+import Taskbar from './Taskbar.astro'
+import { menu } from './menu'
+// Illustration only. Wording follows the XAMPP 3.3.0 log, cli/menu.go and cli/auto.go.
+const {lang,command} = Astro.props as {lang:'id'|'en',command:string}
+const t=(id:string,en:string)=>lang==='id'?id:en
+const end=27000
+const log=[
+  [0,'11:42:10 AM','mysql','Attempting to start MySQL app...'],
+  [0,'11:42:10 AM','mysql','Status change detected: running'],
+  [1300,'11:42:24 AM','Apache','Attempting to start Apache app...'],
+  [1900,'11:42:24 AM','Apache','Status change detected: running'],
+  [2900,'11:42:26 AM','Apache','Status change detected: stopped'],
+  ...['Error: Apache shutdown unexpectedly.','This may be due to a blocked port, missing dependencies,','improper privileges, a crash, or a shutdown by another method.','Press the Logs button to view error logs and check','the Windows Event Viewer for more clues','If you need more help, copy and post this','entire log window on the forums'].map(text=>[2900,'11:42:26 AM','Apache',text,true])
+] as Log[]
+const fixes=[
+  [t('Apache (80) dipakai nginx.exe (PID 4312).','Apache (80) is occupied by nginx.exe (PID 4312).'),t('Ganti port Apache ke 8080. Alamat proyek menjadi http://localhost:8080/nama-proyek/','Move Apache to port 8080. Projects open at http://localhost:8080/your-project/')],
+  [t('XAMPP belum punya izin menyimpan xampp-control.ini saat Quit.','XAMPP cannot save xampp-control.ini on Quit.'),t('Beri izin penuh kepada Everyone hanya untuk xampp-control.ini. Quit jadi tidak error.','Give Everyone Full control of xampp-control.ini only. Quit then works.'),t('Semua akun di komputer ini akan bisa mengubah berkas itu.','Every account on this computer will be able to edit that file.')]
+]
+---
+<Player lang={lang} label={t('Contoh penggunaan AmpFix','AmpFix walkthrough')} end={end}>
+  <div class="desk" aria-hidden="true">
+    <Xampp still={end} log={log} running={{Apache:{from:'1900',to:'2900',click:'200,1100,2600'},MySQL:{from:'0'}}}/>
+    <Taskbar lang={lang} time="11:42 AM" start="4600,5500,6100" terminal="10600"/>
+    <div class="search off" data-from="5700" data-to="8400">
+      <p class="search-box">⌕ &nbsp;<span data-type="6100,6900">powershell</span><span class="caret"></span></p>
+      <div class="search-results off" data-from="6500" data-to="8400">
+        <div class="search-match"><p>{t('Paling cocok','Best match')}</p><div><i class="wt-icon"></i><span>Windows PowerShell<br/><small>{t('Aplikasi','App')}</small></span></div></div>
+        <div class="search-app">
+          <i class="wt-icon"></i><p>Windows PowerShell</p><small>{t('Aplikasi','App')}</small>
+          <ul><li>{t('Buka','Open')}</li><li data-point="7200,8100,8400">{t('Jalankan sebagai administrator','Run as administrator')}<Cursor/></li><li>{t('Jalankan ISE sebagai administrator','Run ISE as administrator')}</li><li>Windows PowerShell ISE</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="dim off" data-from="8700" data-to="10200">
+      <div class="uac">
+        <div class="uac-head"><p>{t('Kontrol Akun Pengguna','User Account Control')}</p><h3>{t('Apakah Anda ingin mengizinkan aplikasi ini membuat perubahan pada perangkat Anda?','Do you want to allow this app to make changes to your device?')}</h3></div>
+        <div class="uac-body">
+          <p class="uac-app"><i class="wt-icon"></i>Windows PowerShell</p>
+          <p>{t('Penerbit terverifikasi','Verified publisher')}: Microsoft Windows</p>
+          <div class="uac-buttons"><span data-point="9000,9900,10200">{t('Ya','Yes')}<Cursor/></span><span>{t('Tidak','No')}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="terminal" data-from="10600">
+      <div class="wt-bar"><span class="wt-tab"><i class="wt-icon"></i>Administrator: Windows PowerShell<i>✕</i></span><span class="wt-new">+ &nbsp;⌄</span><span class="controls"><i>─</i><i>☐</i><i>✕</i></span></div>
+      <div class="wt-body">
+        <div class="off" data-from="10600" data-to="14700">
+          <p>Windows PowerShell</p><p>Copyright (C) Microsoft Corporation. All rights reserved.</p><p>&nbsp;</p>
+          <p>Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows</p><p>&nbsp;</p>
+          <p>PS C:\Windows\system32&gt; <span id="typed" data-type="11400,13200">{command}</span><span class="caret"></span></p>
+          <p class="off" data-from="13400" data-to="14700">AmpFix 1.1.0 | Downloading and verifying...</p>
+        </div>
+        <div class="off" data-from="14700" data-to="17000">
+          <p><b class="cyan">&nbsp; AmpFix &nbsp; </b>1.1.0</p><p>&nbsp; C:\xampp</p>
+          <p>&nbsp; {t('Panah atas/bawah atau tombol pilihan, lalu Enter','Use arrows or a shortcut, then Enter')}</p><p>&nbsp;</p>
+          {menu.map(([key,id,en],i)=><p><span class:list={{reverse:i===0}}>&nbsp;{i===0?'>':<>&nbsp;</>} {key}&nbsp; {t(id,en)}&nbsp; </span></p>)}
+        </div>
+        <div data-from="17000">
+          <p>{t('Memeriksa Apache, MySQL, dan pengaturan XAMPP...','Checking Apache, MySQL and XAMPP settings...')}</p><p>&nbsp;</p>
+          <p>{t('Bisa diperbaiki AmpFix','AmpFix can fix')}</p>
+          {fixes.map(([cause,...action],i)=><div class="fix"><p>{i+1}. {cause}</p>{action.map(line=><p>{line}</p>)}</div>)}
+          <p>&nbsp;</p>
+          <p>{t('Pengaturan lama dicadangkan dulu. Database dan folder proyek tidak diubah.','Existing settings are backed up first. Databases and projects stay unchanged.')}</p>
+          <p>{t('Lanjutkan hanya untuk instalasi XAMPP tepercaya.','Continue only with a trusted XAMPP installation.')}</p>
+          <p>{t('Ketik YA lalu Enter untuk lanjut. Enter saja untuk batal.','Type YES to continue. Press Enter to cancel.')} <span data-type="20500,20900">{t('YA','YES')}</span></p>
+          <div data-from="21400">
+            <p>&nbsp;</p>
+            <p>&nbsp; [{t('BERES','FIXED')}] {t('Ganti port Apache ke 8080 (AP001)','Move Apache to port 8080 (AP001)')}</p>
+            <p>&nbsp; [{t('BERES','FIXED')}] {t('Beri izin penuh kepada Everyone hanya untuk xampp-control.ini (XC001)','Give Everyone Full control of xampp-control.ini only (XC001)')}</p>
+            <p>{t('Untuk membatalkan: menu 4 (Apache), 8 (PHP), atau B (lainnya).','To undo: option 4 (Apache), 8 (PHP) or B (the rest).')}</p><p>&nbsp;</p>
+            <p>{t('Buka XAMPP Control Panel, lalu klik Start di Apache. Jika sudah berjalan, klik Stop dulu.','Open XAMPP Control Panel and click Start next to Apache. If already running, click Stop first.')}</p>
+            <p>{t('Setelah itu tekan Enter untuk memeriksa lagi, atau 0 untuk selesai.','Then press Enter to check again, or 0 to finish.')} <span class="caret"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Player>

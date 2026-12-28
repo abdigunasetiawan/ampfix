@@ -1,0 +1,12 @@
+---
+import copy from '@tabler/icons/outline/copy.svg?raw'
+import check from '@tabler/icons/outline/check.svg?raw'
+const {command,label,copied,codeId,buttonId,compact} = Astro.props as {command:string,label:string,copied:string,codeId?:string,buttonId?:string,compact?:boolean}
+---
+<div class:list={['command',{compact}]}>
+  <code id={codeId} tabindex="0">{command}</code>
+  <button type="button" id={buttonId} class="copy" data-label={label} data-copied={copied} aria-label={compact?label:undefined}>
+    <span class="copy-icon" aria-hidden="true" set:html={copy}/><span class="check-icon" aria-hidden="true" set:html={check}/>
+    {!compact&&<span class="copy-text">{label}</span>}
+  </button>
+</div>

@@ -1,8 +1,16 @@
 ---
-import '@fontsource-variable/dm-sans'
-import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource-variable/onest'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/600.css'
 import '../style.css'
+import Demo from '../Demo.astro'
+import Mistakes from '../Mistakes.astro'
+import Command from '../Command.astro'
+import Safety from '../Safety.astro'
 import arrow from '@tabler/icons/outline/arrow-right.svg?raw'
+import github from '@tabler/icons/outline/brand-github.svg?raw'
+import moon from '@tabler/icons/outline/moon.svg?raw'
+import sun from '@tabler/icons/outline/sun.svg?raw'
 import { guides, type Code, type Language } from '../guides'
 export function getStaticPaths(){
   return [
@@ -17,7 +25,8 @@ const {lang,code} = Astro.props as {lang:Language,code?:Code}
 const t=(id:string,en:string)=>lang==='id'?id:en
 const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/'
 const home=base+lang+'/'
-const download='https://github.com/abdigunasetiawan/ampfix/releases/download/v1.0.0/ampfix-windows-amd64.zip'
+const repo='https://github.com/abdigunasetiawan/ampfix'
+const download=repo+'/releases/download/v1.1.0/ampfix-windows-amd64.zip'
 const page=code?guides[code][lang]:null
 const host=process.env.VERCEL_PROJECT_PRODUCTION_URL || 'ampfix.vercel.app'
 const command='irm "https://'+host+'/run/" | iex'
@@ -29,15 +38,15 @@ const sections=[
 ]
 const steps=[
   [t('Salin perintah','Copy the command'),t('Klik Salin atau ketik perintah di PowerShell.','Click Copy or type the command in PowerShell.')],
-  [t('Jalankan di PowerShell','Run in PowerShell'),t('Tekan Enter. Pilih bahasa saat diminta.','Press Enter. Choose your language if prompted.')],
-  [t('Pilih fungsi','Choose an option'),t('Mulai dari menu 1 untuk memeriksa XAMPP.','Start with option 1 to check XAMPP.')],
-  [t('Baca hasilnya','Read the results'),t('Ikuti saran di layar atau cari panduan sesuai kode.','Follow the on-screen advice or look up the issue code.')]
+  [t('Jalankan di PowerShell','Run in PowerShell'),t('Buka sebagai administrator, tempel perintah, lalu tekan Enter. Pilih bahasa saat diminta.','Open it as administrator, paste the command and press Enter. Choose your language if prompted.')],
+  [t('Pilih A','Choose A'),t('AmpFix memeriksa Apache, MySQL, dan izin Quit sekaligus.','AmpFix checks Apache, MySQL and the Quit permission together.')],
+  [t('Perbaiki','Fix it'),t('Baca daftarnya, ketik YA, lalu klik Start di XAMPP.','Read the list, type YES, then click Start in XAMPP.')]
 ]
 const faq=[
   [t('Apa yang perlu saya instal?','What do I need to install?'),t('Siapkan XAMPP di Windows x64. Setelah diekstrak, AmpFix bisa langsung dibuka tanpa instalasi tambahan atau koneksi internet.','You need XAMPP on Windows x64. Once extracted, AmpFix runs offline without additional installation.')],
   [t('Bagaimana jika folder XAMPP tidak ditemukan?','What if AmpFix cannot find XAMPP?'),t('Pilih menu 5 dan masukkan lokasi folder yang berisi xampp-control.exe, misalnya D:\\xampp.','Choose option 5 and enter the folder containing xampp-control.exe, such as D:\\xampp.')],
-  [t('Apakah data tugas saya ikut berubah?','Will AmpFix change my coursework?'),t('Pemeriksaan hanya membaca informasi. Menu 2, S, P dan 7 mengubah pengaturan setelah kamu setuju. Menu 9 mencoba mengekspor SQL dari salinan. Folder proyek dan isi database tidak diubah.','The check only reads information. Options 2, S, P and 7 change settings with your approval. Option 9 attempts an SQL export from a copy. Your projects and database contents stay untouched.')],
-  [t('Bagaimana cara membatalkan perubahan?','How do I undo a change?'),t('Pilih menu 4 untuk memulihkan pengaturan Apache, 8 untuk PHP, atau B untuk HTTPS dan phpMyAdmin. Setelah itu, mulai ulang Apache melalui XAMPP Control Panel.','Choose option 4 to restore Apache settings, 8 for PHP or B for HTTPS and phpMyAdmin. Then restart Apache from the XAMPP Control Panel.')],
+  [t('Apakah data tugas saya ikut berubah?','Will AmpFix change my coursework?'),t('Menu 1 hanya membaca informasi. Menu A, 2, S, P dan 7 mengubah pengaturan setelah kamu setuju. Menu Q hanya mengubah izin xampp-control.ini. Menu 9 mencoba mengekspor SQL dari salinan. Folder proyek dan isi database tidak diubah.','Option 1 only reads information. Options A, 2, S, P and 7 change settings with your approval. Option Q only changes permissions on xampp-control.ini. Option 9 attempts an SQL export from a copy. Your projects and database contents stay untouched.')],
+  [t('Bagaimana cara membatalkan perubahan?','How do I undo a change?'),t('Pilih menu 4 untuk memulihkan pengaturan Apache, 8 untuk PHP, atau B untuk HTTPS, MySQL, phpMyAdmin, dan izin Quit. Setelah itu, mulai ulang Apache melalui XAMPP Control Panel.','Choose option 4 to restore Apache settings, 8 for PHP or B for HTTPS, MySQL, phpMyAdmin and the Quit permission. Then restart Apache from the XAMPP Control Panel.')],
   [t('Bagaimana cara mengganti bahasa?','How do I change the language?'),t('Pilih menu 6 di AmpFix. Pilihan bahasa di situs ini hanya berlaku untuk halaman web.','Choose option 6 in AmpFix. The language switch on this site only affects the website.')]
 ]
 ---
@@ -63,8 +72,9 @@ const faq=[
     <a class="brand" href={home}><img width="32" height="32" src={base+'mark.png'} alt=""/>AmpFix</a>
     <nav>{sections.map(([key,label])=><a href={code?home+'#'+key:'#'+key}>{label}</a>)}</nav>
     <div class="prefs">
+    <a class="icon-button github" href={repo} aria-label={t('Repo GitHub','GitHub repo')}><span aria-hidden="true" set:html={github}/><span class="github-text">GitHub</span></a>
     <button type="button" id="theme" class="icon-button" aria-label={t('Tema gelap','Dark theme')} aria-pressed="false">
-      <span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span>
+      <span class="moon" aria-hidden="true" set:html={moon}/><span class="sun" aria-hidden="true" set:html={sun}/>
     </button>
     <div class="lang">{['id','en'].map(l=><a data-lang lang={l} aria-label={l==='en'?'English':'Bahasa Indonesia'} aria-current={lang===l?'page':undefined} href={base+l+'/'+(code?'errors/'+code+'/':'')}>{l.toUpperCase()}</a>)}</div>
     </div>
@@ -75,62 +85,52 @@ const faq=[
   <a href={home+'#guides'}>← {sections[1][1]}</a>
   <code>{code}</code>
   <h1>{page[0]}</h1>
-  <p>{page[1]}</p>
+  <p>{page[1]}</p>{code!=='MY003'&&<p>{t('Cara cepat: buka AmpFix sebagai administrator, pilih A, lalu ketik YA. Untuk langkah manual, ikuti panduan ini.','Quick way: open AmpFix as administrator, choose A and type YES. For manual steps, follow this guide.')}</p>}
   <ol>{page.slice(2).map(step=><li>{step}</li>)}</ol>
   <a class="btn" href={home+'#start'}>{sections[0][1]} AmpFix <span aria-hidden="true" set:html={arrow}/></a>
 </article>:<>
   <section class="hero wrap">
-    <h1>{t('XAMPP gagal jalan?', 'XAMPP won’t start?')}<br/><em>{t('Cek penyebabnya.', 'Find out why.')}</em></h1>
+    <h1>{t('XAMPP gagal jalan?', 'XAMPP won’t start?')}<br/>{t('Cek penyebabnya.', 'Find out why.')}</h1>
     <p class="intro">{intro}</p>
-    <div class="command">
-      <div class="command-bar"><span><b aria-hidden="true">›_</b> PowerShell</span><button type="button" id="copy" data-copied={t('Tersalin','Copied')}>{t('Salin','Copy')}</button></div>
-      <code id="command-text" tabindex="0">{command}</code>
-    </div>
-    <p id="feedback" role="status">{t('Jalankan di PowerShell pada Windows x64.','Run in PowerShell on Windows x64.')}</p>
-    <figure class="walkthrough">
-      <div class="laptop" aria-hidden="true">
-        <div class="lid">
-          <span class="camera"></span>
-          <div class="screen">
-            <div class="window xampp">
-              <div class="window-title"><strong class="xampp-mark">X</strong>XAMPP Control Panel</div>
-              <div class="module"><strong>Apache</strong><span>Start</span></div>
-              <div class="module"><strong>MySQL</strong><span>Start</span></div>
-              <div class="xampp-log"><span>[Apache]</span> Error: Apache shutdown unexpectedly.</div>
-            </div>
-            <div class="window ampfix">
-              <div class="window-title"><strong class="ps-mark">›_</strong>PowerShell</div>
-              <div class="frames">
-                <div class="frame" data-frame hidden><code>PS&gt; {command}</code><p>{t('Mengunduh dan memeriksa AmpFix…','Downloading and verifying AmpFix…')}</p></div>
-                <div class="frame" data-frame hidden><b>AmpFix / XAMPP</b><p class="terminal-selection">› 1 {t('Periksa XAMPP','Check XAMPP')}</p><p>2 {t('Ganti port Apache','Change Apache port')}</p></div>
-                <div class="frame" data-frame><b class="issue">AP001 · {t('Port Apache dipakai','Apache port in use')}</b><p>{t('Port 80 dipakai nginx.exe.','Port 80 is in use by nginx.exe.')}</p><p>{t('Pilih 2 untuk meninjau port lain.','Choose 2 to review another port.')}</p></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="deck"></div>
-      </div>
-      <figcaption><span>{t('Contoh alur saat Apache gagal jalan','Example walkthrough for an Apache startup error')}</span><button type="button" id="motion" hidden data-pause={t('Jeda animasi','Pause animation')} data-play={t('Putar animasi','Play animation')}>{t('Jeda animasi','Pause animation')}</button></figcaption>
-    </figure>
+    <Command command={command} label={t('Salin','Copy')} copied={t('Tersalin','Copied')} codeId="command-text" buttonId="copy"/>
+    <p id="feedback">{t('Jalankan di PowerShell sebagai administrator.','Run in PowerShell as administrator.')}</p>
+    <p class="trust"><a class="github-link" href={repo}><span aria-hidden="true" set:html={github}/>{t('Open source di GitHub','Open source on GitHub')}</a><a href="#safety">{t('Cek keamanannya','Check if it is safe')}</a></p>
+    <div class="walkthrough"><Demo lang={lang} command={command}/></div>
   </section>
-  <section id="start" class="wrap getting-started">
+  <section id="start">
+    <div class="wrap">
     <h2>{t('Cara pakai AmpFix','How to use AmpFix')}</h2>
-    <ol class="steps">{steps.map(([name,desc])=><li><h3>{name}</h3><p>{desc}</p></li>)}</ol>
-    <p class="downloads"><a href={download}>{t('Unduh ZIP untuk penggunaan offline','Download ZIP for offline use')}</a><span>Windows x64 · v1.0.0 · <a href={download+'.sha256'}>SHA-256</a></span></p>
+    <ol class="steps">{steps.map(([name,desc],i)=><li><h3>{name}</h3><p>{desc}</p>{i===0&&<Command compact command={command} label={t('Salin perintah','Copy the command')} copied={t('Tersalin','Copied')}/>}</li>)}</ol>
+    <p class="downloads"><a href={download}>{t('Unduh ZIP untuk penggunaan offline','Download ZIP for offline use')}</a><span>Windows x64 · v1.1.0 · <a href={download+'.sha256'}>SHA-256</a></span></p>
+    </div>
+  </section>
+  <section id="safety">
+    <div class="wrap"><Safety lang={lang} command={command} site={'https://'+host} repo={repo}/></div>
+  </section>
+  <section id="mistakes">
+    <div class="wrap">
+      <h2>{t('Kesalahan Pemula','Beginner mistakes')}</h2>
+      <Mistakes lang={lang} home={home}/>
+    </div>
   </section>
   <section id="guides">
     <div class="wrap">
       <h2>{t('Apa arti kode ini?','What does this code mean?')}</h2>
-      {(Object.keys(guides) as Code[]).map(key=><a class="guide" href={home+'errors/'+key+'/'}><code>{key}</code>{guides[key][lang][0]}<span aria-hidden="true" set:html={arrow}/></a>)}
+      <div class="guides">
+        {(Object.keys(guides) as Code[]).map(key=><a class="guide" href={home+'errors/'+key+'/'}><span class="guide-top"><code>{key}</code><span aria-hidden="true" set:html={arrow}/></span>{guides[key][lang][0]}</a>)}
+      </div>
     </div>
   </section>
-  <section class="wrap split" id="faq">
+  <section id="faq">
+    <div class="wrap questions">
     <h2>{t('Sering ditanyakan','Common questions')}</h2>
-    <div>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    {faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
   </section>
 </>}
 </main>
-<footer><div class="wrap"><a href="https://github.com/abdigunasetiawan/ampfix">GitHub</a> / <a href="https://github.com/abdigunasetiawan/ampfix/releases/tag/v1.0.0">v1.0.0</a> · {t('Proyek independen tanpa afiliasi dengan Apache Friends.','Independent project unaffiliated with Apache Friends.')}</div></footer>
+<div id="toast" role="status"></div>
+<footer><div class="wrap"><p class="credit">{t('Dibuat oleh','Made by')} <a href="https://abdi-dev.my.id/" rel="author">Abdi</a></p><p><a href="https://github.com/abdigunasetiawan/ampfix">GitHub</a> / <a href="https://github.com/abdigunasetiawan/ampfix/releases/tag/v1.1.0">v1.1.0</a> / <a href={repo+'/blob/main/LICENSE'}>GPL-3.0</a> · {t('Proyek independen tanpa afiliasi dengan Apache Friends.','Independent project unaffiliated with Apache Friends.')}</p></div></footer>
 <script>
   const root = document.documentElement
   const theme = document.querySelector<HTMLButtonElement>('#theme')!
@@ -154,67 +154,52 @@ const faq=[
     if (!manualTheme) setTheme(event.matches ? 'dark' : 'light')
   })
 
-  const copy = document.querySelector<HTMLButtonElement>('#copy')
-  const command = document.querySelector<HTMLElement>('#command-text')
-  const feedback = document.querySelector('#feedback')
-  copy?.addEventListener('click', async () => {
-    if (!command || !feedback) return
-    const isId = root.lang === 'id'
-    try {
-      await navigator.clipboard.writeText(command.textContent || '')
-      copy.textContent = copy.dataset.copied || ''
-      feedback.textContent = isId ? 'Tempel di PowerShell, lalu tekan Enter.' : 'Paste into PowerShell and press Enter.'
-    } catch {
-      command.focus()
-      const range = document.createRange()
-      range.selectNodeContents(command)
-      const selection = window.getSelection()
-      selection?.removeAllRanges()
-      selection?.addRange(range)
-      feedback.textContent = isId ? 'Tekan Ctrl+C untuk menyalin.' : 'Press Ctrl+C to copy.'
-    }
+  const toast = document.querySelector<HTMLElement>('#toast')!
+  const isId = root.lang === 'id'
+  let toastTimer: number | undefined
+  function notify(message: string) {
+    toast.textContent = message
+    toast.classList.add('show')
+    window.clearTimeout(toastTimer)
+    toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3000)
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.copy').forEach(button => {
+    const command = document.getElementById(button.dataset.target || '') || button.parentElement!.querySelector('code')!
+    const text = button.querySelector('.copy-text')
+    let timer: number | undefined
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(command.textContent || '')
+        button.classList.add('copied')
+        if (text) text.textContent = button.dataset.copied || ''
+        window.clearTimeout(timer)
+        timer = window.setTimeout(() => {
+          button.classList.remove('copied')
+          if (text) text.textContent = button.dataset.label || ''
+        }, 3000)
+        notify(button.dataset.message || (isId ? 'Perintah tersalin. Tempel di PowerShell, lalu tekan Enter.' : 'Command copied. Paste into PowerShell and press Enter.'))
+      } catch {
+        command.focus()
+        window.getSelection()?.selectAllChildren(command)
+        notify(isId ? 'Tekan Ctrl+C untuk menyalin.' : 'Press Ctrl+C to copy.')
+      }
+    })
+  })
+  document.querySelectorAll<HTMLAnchorElement>('a[data-copy]').forEach(link => {
+    link.addEventListener('click', () => {
+      const text = document.getElementById(link.dataset.copy!)?.textContent || ''
+      navigator.clipboard.writeText(text).then(() => notify(isId ? 'Prompt tersalin.' : 'Prompt copied.'), () => {})
+    })
+  })
+  // Text copied by hand, for example with Ctrl+C.
+  document.addEventListener('copy', () => {
+    if (String(window.getSelection())) notify(isId ? 'Teks tersalin.' : 'Text copied.')
   })
 
   document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach(link => {
     link.addEventListener('click', () => { link.hash = location.hash })
   })
-
-  const motion = document.querySelector<HTMLButtonElement>('#motion')
-  const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-frame]'))
-  if (motion && frames.length) {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const durations = [3200, 3000, 5200]
-    let index = 0
-    let timer: number | undefined
-    let playing = false
-
-    function showFrame(next: number) {
-      index = next
-      frames.forEach((frame, i) => { frame.hidden = i !== index })
-    }
-
-    function schedule() {
-      timer = window.setTimeout(() => {
-        showFrame((index + 1) % frames.length)
-        schedule()
-      }, durations[index])
-    }
-
-    function toggle(play: boolean) {
-      window.clearTimeout(timer)
-      playing = play
-      motion!.textContent = (play ? motion!.dataset.pause : motion!.dataset.play) || ''
-      if (play) schedule()
-    }
-
-    motion.hidden = false
-    if (reduced.matches) toggle(false)
-    else { showFrame(0); toggle(true) }
-    motion.addEventListener('click', () => toggle(!playing))
-    reduced.addEventListener('change', event => {
-      if (event.matches) { toggle(false); showFrame(frames.length - 1) }
-    })
-  }
 </script>
 </body>
 </html>

@@ -50,6 +50,9 @@ func (s system) scan() []Finding {
 		findings = append(findings, s.checkPort(mysql, port))
 	}
 	findings = append(findings, s.php(), s.phpMyAdmin(port))
+	if quitBlocked(s.root) {
+		findings = append(findings, Finding{"XC001", "warn", "XAMPP belum punya izin menyimpan xampp-control.ini, jadi error bisa muncul saat Quit.", "XAMPP cannot save xampp-control.ini, so an error may appear on Quit."})
+	}
 	return append(findings, s.logs()...)
 }
 

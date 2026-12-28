@@ -1,6 +1,6 @@
-# AmpFix 1.0.0
+# AmpFix 1.1.0
 
-Versi Windows x64 menyediakan menu panah dan pintasan, laporan diagnosis tanpa log, perbaikan port HTTP dan HTTPS, MySQLi dan PDO MySQL, sinkronisasi port phpMyAdmin, serta penyelamatan SQL dari salinan MariaDB dengan atau tanpa kata sandi root. Lihat [README](README.md) untuk hasil uji dan batas penggunaan.
+Versi Windows x64 menyediakan perbaikan otomatis (menu A), perbaikan izin Quit XAMPP (menu Q), menu panah dan pintasan, laporan diagnosis tanpa log, perbaikan port HTTP dan HTTPS, MySQLi dan PDO MySQL, sinkronisasi port phpMyAdmin, serta penyelamatan SQL dari salinan MariaDB dengan atau tanpa kata sandi root. Lihat [README](README.md) untuk hasil uji dan batas penggunaan.
 
 ## Temuan riset
 

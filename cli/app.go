@@ -33,7 +33,7 @@ func (u *ui) menu() int {
 		case "6":
 			u.choose()
 			continue
-		case "1", "2", "3", "4", "7", "8", "9", "S", "P", "B", "R":
+		case "A", "1", "2", "3", "4", "7", "8", "9", "S", "P", "Q", "B", "R":
 			if !valid(u.root) && !u.locate() {
 				continue
 			}
@@ -42,6 +42,8 @@ func (u *ui) menu() int {
 			continue
 		}
 		switch s {
+		case "A":
+			u.auto(false)
 		case "1":
 			u.check(false)
 		case "2":
@@ -75,8 +77,16 @@ func (u *ui) menu() int {
 			u.rescue(false)
 		case "P":
 			u.addon(false, false, "")
+		case "Q":
+			u.fixQuit(false)
 		case "B":
-			key := u.ask("1 untuk HTTPS, 2 untuk phpMyAdmin, 0 untuk batal", "1 for HTTPS, 2 for phpMyAdmin, 0 to cancel")
+			key := u.ask("1 untuk HTTPS, 2 untuk phpMyAdmin, 3 untuk izin Quit, 4 untuk port MySQL, 0 untuk batal", "1 for HTTPS, 2 for phpMyAdmin, 3 for Quit permission, 4 for the MySQL port, 0 to cancel")
+			if key == "4" {
+				u.restoreMySQL("")
+			}
+			if key == "3" {
+				u.restoreQuit()
+			}
 			if key == "1" || key == "2" {
 				u.addon(key == "1", false, "pick")
 			}
@@ -174,7 +184,7 @@ func (u *ui) run(args []string) int {
 	if cmd == "fix ssl" && !customPort {
 		u.port = 8443
 	}
-	validDry := cmd == "fix ssl" || cmd == "fix phpmyadmin" || cmd == "fix apache" || cmd == "fix php" || cmd == "mysql recover"
+	validDry := cmd == "fix" || cmd == "fix ssl" || cmd == "fix phpmyadmin" || cmd == "fix apache" || cmd == "fix php" || cmd == "fix quit" || cmd == "mysql recover"
 	if (u.askPassword && cmd != "mysql recover") || (dry && !validDry) || (customPort && cmd != "fix apache" && cmd != "fix ssl") || (machine && cmd != "doctor" && cmd != "status") {
 		u.help()
 		return 2
@@ -206,6 +216,10 @@ func (u *ui) run(args []string) int {
 	switch cmd {
 	case "doctor", "status":
 		return u.check(machine)
+	case "fix":
+		return u.auto(dry)
+	case "mysql backup list":
+		return u.restoreMySQL("list")
 	case "report":
 		return u.report()
 	case "fix ssl", "fix phpmyadmin":
@@ -220,6 +234,10 @@ func (u *ui) run(args []string) int {
 		return u.fix(dry)
 	case "fix php":
 		return u.fixPHP(dry)
+	case "fix quit":
+		return u.fixQuit(dry)
+	case "quit restore":
+		return u.restoreQuit()
 	case "php backup list":
 		return u.restorePHP("list")
 	case "mysql recover":
@@ -227,6 +245,9 @@ func (u *ui) run(args []string) int {
 	}
 	if len(words) == 3 && (words[0] == "ssl" || words[0] == "phpmyadmin") && words[1] == "restore" {
 		return u.addon(words[0] == "ssl", false, words[2])
+	}
+	if len(words) == 3 && words[0] == "mysql" && words[1] == "restore" {
+		return u.restoreMySQL(words[2])
 	}
 	if len(words) == 3 && words[0] == "php" && words[1] == "restore" {
 		return u.restorePHP(words[2])

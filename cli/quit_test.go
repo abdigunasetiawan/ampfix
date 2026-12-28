@@ -21,14 +21,18 @@ func TestQuitFlow(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	sd, err := windows.SecurityDescriptorFromString("D:P(A;;FA;;;BA)(A;;FR;;;BU)")
-	if err != nil {
-		t.Fatal(err)
+	lock := func(sddl string) {
+		t.Helper()
+		sd, err := windows.SecurityDescriptorFromString(sddl)
+		if err != nil {
+			t.Fatal(err)
+		}
+		acl, _, _ := sd.DACL()
+		if err = windows.SetNamedSecurityInfo(ini, windows.SE_FILE_OBJECT, windows.DACL_SECURITY_INFORMATION|windows.PROTECTED_DACL_SECURITY_INFORMATION, nil, nil, acl, nil); err != nil {
+			t.Fatal(err)
+		}
 	}
-	acl, _, _ := sd.DACL()
-	if err = windows.SetNamedSecurityInfo(ini, windows.SE_FILE_OBJECT, windows.DACL_SECURITY_INFORMATION|windows.PROTECTED_DACL_SECURITY_INFORMATION, nil, nil, acl, nil); err != nil {
-		t.Fatal(err)
-	}
+	lock("D:P(A;;FA;;;BA)(A;;FR;;;BU)")
 	run := func(input string, args ...string) string {
 		t.Helper()
 		var b bytes.Buffer
@@ -55,6 +59,16 @@ func TestQuitFlow(t *testing.T) {
 	if out := run("", "fix", "quit"); !strings.Contains(out, "sudah sesuai") {
 		t.Fatal(out)
 	}
-	run("B\n3\nYA\n0\n")
+	if out := run("B\n3\nYA\n0\n"); !strings.Contains(out, "Izin dari AmpFix dihapus") {
+		t.Fatal(out)
+	}
 	allowed(false)
+	lock("D:P(A;;FA;;;WD)(A;;FA;;;BA)") // Left by AmpFix 1.1.0.
+	if out := run("YA\n", "fix", "quit"); !strings.Contains(out, "mengganti izin Everyone") || !strings.Contains(out, "Izin tersimpan") {
+		t.Fatal(out)
+	}
+	allowed(true)
+	if open, err := quitfix.OpenToAll(root); err != nil || open {
+		t.Fatal(open, err)
+	}
 }

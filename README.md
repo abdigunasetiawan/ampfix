@@ -23,7 +23,7 @@ Menu **1** memeriksa tanpa mengubah apa pun. Pemeriksaan membaca status port, pe
 | AP002 | Port HTTPS dipakai program lain. Tunjukkan nama aplikasinya ke asisten. |
 | AP002 | Pilih S, tinjau port HTTPS seperti 8443 lalu mulai ulang Apache. Sertifikat tidak diubah. |
 | PM002 | Mulai MySQL dari XAMPP lalu pilih P. Hanya konfigurasi satu server TCP lokal 127.0.0.1 yang didukung. |
-| XC001 | Buka AmpFix sebagai administrator lalu pilih Q. Everyone mendapat izin penuh hanya untuk xampp-control.ini. |
+| XC001 | Buka AmpFix sebagai administrator lalu pilih Q. Hanya akun Windows yang sedang login yang mendapat izin mengubah xampp-control.ini. Menu Q juga mengganti izin Everyone dari AmpFix 1.1.0. |
 | MY001 | Cek apakah ada MySQL lain yang aktif. Menu A bisa memindahkan MySQL XAMPP ke port kosong mulai 3307 di mysql/bin/my.ini. Port database di proyek perlu disesuaikan sendiri. Jangan hapus berkas database. |
 | MY003 | Log menunjukkan kemungkinan masalah penyimpanan. Simpan data asli. Jika MySQL tidak bisa dijalankan, lihat menu 9 bersama asisten. |
 | PH001 | Jika tugas memerlukan MySQL, pilih menu 7. Baca perubahan dan ketik YA untuk mengaktifkan modul PHP. |
@@ -52,6 +52,7 @@ Jika MySQL berjalan normal, gunakan Ekspor di phpMyAdmin. Menu 9 ditujukan untuk
 - Diagnosis tidak menguji login atau menghentikan proses lain. Pendeteksian log terbatas pada 64 KiB terakhir log standar yang diubah dalam 24 jam terakhir. Menu 9 tidak memperbaiki server asli, menyalin akun atau mengimpor hasil secara otomatis.
 
 - Menu S memerlukan satu situs HTTPS standar dan httpd.exe untuk validasi. Menu P hanya mengubah port phpMyAdmin, tidak mengubah akun. Simpan cadangan sendiri sebelum memakai alat ini pada proyek penting.
+- Mulai 1.1.1, ZIP rilis dibangun oleh GitHub Actions dari kode di tag rilis. Periksa asalnya dengan `gh attestation verify ampfix-windows-amd64.zip -R abdigunasetiawan/ampfix`.
 - Berkas Windows belum ditandatangani secara digital. Verifikasi SHA-256 ZIP dengan Get-FileHash dan cocokkan dengan berkas .sha256 dari rilis yang sama.
 
 ## Terminal
@@ -96,6 +97,12 @@ npm.cmd run preview -- --host 127.0.0.1 --port 4321
 ~~~
 
 Buka [landing page lokal](http://127.0.0.1:4321/). Untuk pengujian browser gunakan npm.cmd test dengan Chrome terpasang. Situs statis ada di website/dist dan dipublikasikan di Vercel. Lihat [roadmap](ROADMAP.md) untuk rencana lanjutan.
+
+## Merilis versi baru
+
+1. Ubah versi di cli/main.go, START.txt, dan README.md, lalu tulis catatan di RELEASE.md. Jika ada berkas kode baru, tambahkan ke SOURCES.md.
+2. Setelah tes lolos, push tag seperti v1.1.1. Workflow Release membangun ZIP, mencatat asalnya, dan menerbitkan rilis.
+3. Cocokkan ZIP dari rilis dengan `gh attestation verify`. Baru setelah itu perbarui versi dan SHA-256 di website/public/run/index.html serta versi di website, lalu push ke main.
 
 ## Pengujian kompatibilitas
 

@@ -72,11 +72,11 @@ export const guides = {
   XC001: {
     id: ['Error saat Quit XAMPP', 'XAMPP menyimpan pengaturan ke xampp-control.ini saat kamu klik Quit. Jika Windows tidak mengizinkannya, muncul pesan "Access is denied".',
       'Buka PowerShell sebagai administrator, jalankan AmpFix, lalu pilih menu Q.',
-      'Periksa lokasi berkasnya, lalu ketik YA. AmpFix memberi izin penuh kepada Everyone hanya untuk xampp-control.ini. Semua akun di komputer itu bisa mengubah berkas tersebut.',
+      'Periksa nama akun dan lokasi berkasnya, lalu ketik YA. AmpFix hanya memberi akunmu izin mengubah xampp-control.ini. Pilih Q juga jika kamu pernah memakainya di versi 1.1.0, karena versi itu memberi izin ke semua akun.',
       'Buka XAMPP Control Panel dan klik Quit lagi. Untuk membatalkan perubahan, pilih B lalu 3.'],
     en: ['XAMPP shows an error on Quit', 'XAMPP saves its settings to xampp-control.ini when you click Quit. If Windows blocks that, you see an "Access is denied" message.',
       'Open PowerShell as administrator, run AmpFix and choose option Q.',
-      'Check the file location and type YES. AmpFix gives Everyone Full control of xampp-control.ini only. Every account on that computer can then edit the file.',
+      'Check the account name and file location, then type YES. AmpFix lets only your account edit xampp-control.ini. Choose Q again if you used it in version 1.1.0, which gave every account access.',
       'Open XAMPP Control Panel and click Quit again. To undo the change, choose B, then 3.']
   }
 } as const

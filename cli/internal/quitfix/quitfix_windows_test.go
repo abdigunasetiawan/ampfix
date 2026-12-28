@@ -61,7 +61,7 @@ func TestApplyAndRestore(t *testing.T) {
 	if ok, err := Writable(root); err != nil || !ok {
 		t.Fatal(ok, err)
 	}
-	if after := describe(t, path); strings.Count(after, ";WD)") != 1 || !strings.Contains(after, "(A;;FA;;;WD)") || !strings.Contains(after, "(A;;FA;;;BA)") || !strings.Contains(after, "(A;;FR;;;BU)") {
+	if after := describe(t, path); strings.Contains(after, ";WD)") || strings.Count(after, "(A;;0x1301bf;;;") != 1 || !strings.Contains(after, "(A;;FA;;;BA)") || !strings.Contains(after, "(A;;FR;;;BU)") {
 		t.Fatal(after)
 	}
 	// What the panel does on Quit.
@@ -76,6 +76,51 @@ func TestApplyAndRestore(t *testing.T) {
 	}
 	if describe(t, root) != folder {
 		t.Fatal("folder permissions changed")
+	}
+}
+
+// AmpFix 1.1.0 left Everyone with Full control.
+func TestReplacesEveryone(t *testing.T) {
+	const old = "D:P(A;;FA;;;WD)(A;;FA;;;BA)"
+	root, path := locked(t)
+	protect(t, path, old)
+	if open, err := OpenToAll(root); err != nil || !open {
+		t.Fatal(open, err)
+	}
+	if err := Apply(root); err != nil {
+		t.Fatal(err)
+	}
+	if open, err := OpenToAll(root); err != nil || open {
+		t.Fatal(open, err)
+	}
+	if ok, err := Writable(root); err != nil || !ok || strings.Contains(describe(t, path), ";WD)") {
+		t.Fatal(ok, err, describe(t, path))
+	}
+	protect(t, path, old)
+	if err := Restore(root); err != nil || !strings.HasSuffix(describe(t, path), "(A;;FA;;;BA)") || strings.Contains(describe(t, path), ";WD)") {
+		t.Fatal(err, describe(t, path))
+	}
+	// A permission AmpFix did not add stays.
+	protect(t, path, "D:P(A;;FR;;;WD)(A;;FA;;;BA)")
+	if err := Restore(root); !errors.Is(err, errNone) || !strings.Contains(describe(t, path), "(A;;FR;;;WD)") {
+		t.Fatal(err, describe(t, path))
+	}
+	if err := Apply(root); err != nil || !strings.Contains(describe(t, path), "(A;;FR;;;WD)") {
+		t.Fatal(err, describe(t, path))
+	}
+}
+
+func TestAccount(t *testing.T) {
+	sid, err := account()
+	if err != nil {
+		t.Fatal(err)
+	}
+	user, err := windows.GetCurrentProcessToken().GetTokenUser()
+	if err != nil || !sid.Equals(user.User.Sid) {
+		t.Fatal("tests run as the signed-in person", sid, err)
+	}
+	if name := Account(); !strings.Contains(name, "\\") {
+		t.Fatal(name)
 	}
 }
 

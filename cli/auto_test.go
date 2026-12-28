@@ -108,7 +108,7 @@ func TestAutoFix(t *testing.T) {
 	}
 
 	text, status := run(strings.NewReader("YA\n"), "fix", "--dry-run")
-	for _, want := range []string{"Ganti port Apache", "Ganti port MySQL", "Everyone", "Belum ada yang diubah"} {
+	for _, want := range []string{"Ganti port Apache", "Ganti port MySQL", "izin mengubah xampp-control.ini", "Belum ada yang diubah"} {
 		if status != 0 || !strings.Contains(text, want) {
 			t.Fatal(want, status, text)
 		}
@@ -146,7 +146,7 @@ func TestAutoFix(t *testing.T) {
 	}
 	in := steps{func() string { return "A\n" }, func() string { return "YA\n" }, startMySQL, func() string { return "0\n" }, func() string { return "0\n" }}
 	text, _ = run(&in)
-	for _, want := range []string{"[BERES] Ganti port Apache ke ", "[BERES] Ganti port MySQL ke ", "[BERES] Beri izin penuh", "[BERES] Samakan port phpMyAdmin", "klik Start di Apache dan MySQL", "klik Start di Apache."} {
+	for _, want := range []string{"[BERES] Ganti port Apache ke ", "[BERES] Ganti port MySQL ke ", "[BERES] Beri akun", "[BERES] Samakan port phpMyAdmin", "klik Start di Apache dan MySQL", "klik Start di Apache."} {
 		if !strings.Contains(text, want) {
 			t.Fatal(want, text)
 		}

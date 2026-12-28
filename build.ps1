@@ -3,6 +3,12 @@ Push-Location $PSScriptRoot
 try {
     $go = if (Test-Path .tools/go/bin/go.exe) { (Resolve-Path .tools/go/bin/go.exe).Path } else { (Get-Command go.exe).Source }
     if ((& $go env GOOS) -ne 'windows' -or (& $go env GOARCH) -ne 'amd64') { throw 'Build requires Windows x64' }
+    # Reviewers and AI assistants find the code through SOURCES.md.
+    $listed = Get-Content SOURCES.md -Raw
+    foreach ($source in Get-ChildItem cli -Recurse -Filter *.go) {
+        $name = $source.FullName.Substring($PSScriptRoot.Length + 1).Replace('\', '/')
+        if ($name -notlike '*_test.go' -and !$listed.Contains("/main/$name")) { throw "Add $name to SOURCES.md" }
+    }
     $out = New-Item -Type Directory -Force release
     $web = New-Item -Type Directory -Force website/public/downloads
     $exe = Join-Path $out ampfix.exe

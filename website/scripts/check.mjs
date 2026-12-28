@@ -42,6 +42,7 @@ try {
     await toast.getByText('Prompt tersalin').waitFor()
     const prompt=(await page.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r\n','\n')
     for(const text of [repo+'\n','https://ampfix.vercel.app/run/\n','irm "https://ampfix.vercel.app/run/" | iex\n','\n5. '])assert(prompt.includes(text),text)
+    assert(prompt.includes('https://raw.githubusercontent.com/abdigunasetiawan/ampfix/main/SOURCES.md\n'))
     for(const [name,key] of [['ChatGPT','prompt'],['Claude','q'],['Gemini']]){
       const link=page.locator('.assistants a',{hasText:name})
       assert(await link.locator('img, .openai').isVisible())

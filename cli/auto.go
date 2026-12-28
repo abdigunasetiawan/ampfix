@@ -63,7 +63,7 @@ func (u *ui) fixFor(code string, findings []doctor.Finding) (*fix, error, func(e
 		}
 		return &fix{code, action, func() error { _, err := pmafix.ApplyPreview(u.root, diff); return err }, pmafix.Explain}, err, pmafix.Explain
 	case "XC001":
-		return &fix{code, u.t("Beri izin penuh kepada Everyone hanya untuk xampp-control.ini. Quit jadi tidak error.\n     Semua akun di komputer ini akan bisa mengubah berkas itu.", "Give Everyone Full control of xampp-control.ini only. Quit then works.\n     Every account on this computer will be able to edit that file."),
+		return &fix{code, fmt.Sprintf(u.t("Beri akun %s izin mengubah xampp-control.ini. Quit jadi tidak error.\n     Akun lain tidak diberi izin.", "Let %s edit xampp-control.ini. Quit then works.\n     No other account gets access."), quitfix.Account()),
 			func() error { return quitfix.Apply(u.root) }, quitfix.Explain}, nil, nil
 	}
 	return nil, nil, nil

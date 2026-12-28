@@ -9,12 +9,19 @@ import claude from './claude.svg?url'
 import gemini from './gemini.svg?url'
 const {lang,command,site,repo} = Astro.props as {lang:'id'|'en',command:string,site:string,repo:string}
 const t=(id:string,en:string)=>lang==='id'?id:en
+const raw=repo.replace('github.com','raw.githubusercontent.com')+'/main/'
+// Assistants often cannot open GitHub folder pages, so link to plain files.
+const code=['SOURCES.md','cli/main.go','cli/auto.go','cli/internal/quitfix/quitfix_windows.go','website/public/run/index.html','build.ps1'].map(file=>raw+file).join('\n')
 const prompt=t(`Saya ingin tahu apakah AmpFix aman sebelum menjalankannya di komputer saya. Tolong periksa sumber di bawah. Jangan jalankan apa pun dan jangan langsung percaya klaim di website atau README.
 
 Repo GitHub: ${repo}
 Website: ${site}/
 Skrip peluncur: ${site}/run/
 Perintah PowerShell: ${command}
+Bukti asal build: ${repo}/attestations
+
+Isi kode langsung (SOURCES.md memuat tautan ke semua berkas lain):
+${code}
 
 Tolong jawab:
 1. Apa yang dilakukan perintah ini, langkah demi langkah?
@@ -30,6 +37,10 @@ GitHub repo: ${repo}
 Website: ${site}/
 Launcher script: ${site}/run/
 PowerShell command: ${command}
+Build provenance: ${repo}/attestations
+
+Plain source files (SOURCES.md links to all the others):
+${code}
 
 Please answer:
 1. What does this command do, step by step?

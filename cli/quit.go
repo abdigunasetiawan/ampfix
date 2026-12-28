@@ -12,11 +12,20 @@ func (u *ui) fixQuit(dry bool) int {
 	if err != nil {
 		return u.quitFailure(err)
 	}
-	if ok {
+	broad, err := quitfix.OpenToAll(u.root)
+	if err != nil {
+		return u.quitFailure(err)
+	}
+	who := quitfix.Account()
+	if broad {
+		u.say("Semua akun di komputer ini (Everyone) bisa mengubah berkas ini:\n  %s\\%s\nBerkas itu menentukan program yang dibuka XAMPP, jadi sebaiknya dibatasi.\nAmpFix akan mengganti izin Everyone dengan izin untuk akun %s saja. Quit tetap bisa dipakai akun itu.", "Every account on this computer (Everyone) can edit this file:\n  %s\\%s\nIt sets which programs XAMPP opens, so access should be limited.\nAmpFix will replace the Everyone permission with access for %s only. Quit keeps working for that account.", u.root, quitfix.Name, who)
+	} else if ok {
 		u.say("Izin xampp-control.ini sudah sesuai. Tidak ada yang diubah.", "Permissions on xampp-control.ini are already fine. Nothing changed.")
 		return 0
 	}
-	u.say("XAMPP menyimpan pengaturan ke xampp-control.ini saat Quit, tetapi Windows menolaknya.\nAmpFix akan memberi izin penuh (Full control) kepada Everyone hanya untuk berkas ini:\n  %s\\%s\nSemua akun di komputer ini akan bisa mengubah berkas tersebut. Isinya tidak diubah.", "XAMPP saves its settings to xampp-control.ini on Quit, but Windows blocks it.\nAmpFix will give Everyone Full control of this file only:\n  %s\\%s\nEvery account on this computer will be able to edit it. Its contents stay unchanged.", u.root, quitfix.Name)
+	if !broad {
+		u.say("XAMPP menyimpan pengaturan ke xampp-control.ini saat Quit, tetapi Windows menolaknya.\nAmpFix akan memberi akun %s izin mengubah berkas ini saja:\n  %s\\%s\nAkun lain tidak diberi izin. Isi berkasnya tidak diubah.", "XAMPP saves its settings to xampp-control.ini on Quit, but Windows blocks it.\nAmpFix will let %s edit this file only:\n  %s\\%s\nNo other account gets access. The file contents stay unchanged.", who, u.root, quitfix.Name)
+	}
 	if dry || !u.confirm() {
 		return 0
 	}
@@ -31,13 +40,13 @@ func (u *ui) fixQuit(dry bool) int {
 }
 
 func (u *ui) restoreQuit() int {
-	u.say("Hapus izin Everyone dari xampp-control.ini? Error saat Quit bisa muncul lagi.", "Remove the Everyone permission from xampp-control.ini? The Quit error may return.")
+	u.say("Hapus izin yang dipasang AmpFix di xampp-control.ini? Error saat Quit bisa muncul lagi.", "Remove the permission AmpFix added to xampp-control.ini? The Quit error may return.")
 	if !u.confirm() {
 		return 0
 	}
 	if err := quitfix.Restore(u.root); err != nil {
 		return u.quitFailure(err)
 	}
-	u.say("Izin Everyone dihapus.", "Everyone permission removed.")
+	u.say("Izin dari AmpFix dihapus.", "AmpFix permission removed.")
 	return 0
 }

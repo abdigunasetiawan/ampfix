@@ -18,7 +18,7 @@ const log=[
 ] as Log[]
 const fixes=[
   [t('Apache (80) dipakai nginx.exe (PID 4312).','Apache (80) is occupied by nginx.exe (PID 4312).'),t('Ganti port Apache ke 8080. Alamat proyek menjadi http://localhost:8080/nama-proyek/','Move Apache to port 8080. Projects open at http://localhost:8080/your-project/')],
-  [t('XAMPP belum punya izin menyimpan xampp-control.ini saat Quit.','XAMPP cannot save xampp-control.ini on Quit.'),t('Beri izin penuh kepada Everyone hanya untuk xampp-control.ini. Quit jadi tidak error.','Give Everyone Full control of xampp-control.ini only. Quit then works.'),t('Semua akun di komputer ini akan bisa mengubah berkas itu.','Every account on this computer will be able to edit that file.')]
+  [t('XAMPP belum punya izin menyimpan xampp-control.ini saat Quit.','XAMPP cannot save xampp-control.ini on Quit.'),t('Beri akun PC\\user izin mengubah xampp-control.ini. Quit jadi tidak error.','Let PC\\user edit xampp-control.ini. Quit then works.'),t('Akun lain tidak diberi izin.','No other account gets access.')]
 ]
 ---
 <Player lang={lang} label={t('Contoh penggunaan AmpFix','AmpFix walkthrough')} end={end}>
@@ -70,7 +70,7 @@ const fixes=[
           <div data-from="21400">
             <p>&nbsp;</p>
             <p>&nbsp; [{t('BERES','FIXED')}] {t('Ganti port Apache ke 8080 (AP001)','Move Apache to port 8080 (AP001)')}</p>
-            <p>&nbsp; [{t('BERES','FIXED')}] {t('Beri izin penuh kepada Everyone hanya untuk xampp-control.ini (XC001)','Give Everyone Full control of xampp-control.ini only (XC001)')}</p>
+            <p>&nbsp; [{t('BERES','FIXED')}] {t('Beri akun PC\\user izin mengubah xampp-control.ini (XC001)','Let PC\\user edit xampp-control.ini (XC001)')}</p>
             <p>{t('Untuk membatalkan: menu 4 (Apache), 8 (PHP), atau B (lainnya).','To undo: option 4 (Apache), 8 (PHP) or B (the rest).')}</p><p>&nbsp;</p>
             <p>{t('Buka XAMPP Control Panel, lalu klik Start di Apache. Jika sudah berjalan, klik Stop dulu.','Open XAMPP Control Panel and click Start next to Apache. If already running, click Stop first.')}</p>
             <p>{t('Setelah itu tekan Enter untuk memeriksa lagi, atau 0 untuk selesai.','Then press Enter to check again, or 0 to finish.')} <span class="caret"></span></p>

@@ -22,6 +22,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/'
 const home=base+lang+'/'
 const download=base+'downloads/ampfix-windows-amd64.zip'
 const page=code?guides[code][lang]:null
+const command=String.raw`powershell.exe -NoProfile -Command "Push-Location -ErrorAction Stop (New-Item -ErrorAction Stop -ItemType Directory -Path ([IO.Path]::GetTempPath()) -Name ([guid]::NewGuid())); try { Invoke-WebRequest -UseBasicParsing https://github.com/abdigunasetiawan/ampfix/releases/download/v1.0.0/ampfix-windows-amd64.zip -OutFile a.zip; if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes((Resolve-Path a.zip).Path))).Replace('-','') -ne 'b8060016882f4f61a9c4aeacb56f5924921b43ccc83395f995126914a1f79a28') {throw 'Invalid ZIP'}; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path a.zip).Path,(Join-Path (Get-Location) app)); & .\app\ampfix.exe } finally { Pop-Location }"`
 const intro=t('AmpFix membantu kamu mencari penyebab Apache atau MySQL gagal menyala, lalu memandu langkah perbaikannya.','Find out why Apache or MySQL won’t start and follow the next steps with AmpFix.')
 const sections=[
   ['start',t('Cara pakai','Get started')],
@@ -29,8 +30,8 @@ const sections=[
   ['faq','FAQ']
 ]
 const steps=[
-  [t('Ekstrak file ZIP','Extract the ZIP'),t('Klik kanan file yang diunduh, pilih Extract All, lalu buka folder hasil ekstraksi.','Right-click the downloaded file, choose Extract All, then open the extracted folder.')],
-  [t('Buka ampfix.exe','Open ampfix.exe'),t('Klik dua kali. Ketik 1 untuk Bahasa Indonesia atau 2 untuk English, lalu tekan Enter.','Double-click the file. Type 1 for Indonesian or 2 for English, then press Enter.')],
+  [t('Salin perintah di atas','Copy the command above'),t('Buka PowerShell atau CMD dari menu Start Windows.','Open PowerShell or CMD from the Windows Start menu.')],
+  [t('Tempel lalu tekan Enter','Paste and press Enter'),t('Perintah mengunduh ZIP v1.0.0, memeriksa SHA-256 dan membuka AmpFix dari folder sementara. Pilih bahasa saat diminta.','The command downloads the v1.0.0 ZIP, checks SHA-256 and opens AmpFix from a temporary folder. Choose your language if prompted.')],
   [t('Pilih 1 untuk memeriksa XAMPP','Choose 1 to check XAMPP'),t('Tekan Enter. Jika muncul kode masalah, cari kodenya di panduan di bawah ini.','Press Enter. If you see an error code, look it up in the guides below.')]
 ]
 const faq=[
@@ -79,9 +80,11 @@ const demo=[
         <h1>{t('XAMPP error?','XAMPP error?')}<br/><em>{t('Yuk, cek dulu.','Let’s check.')}</em></h1>
         <p>{intro}</p>
         <div class="actions">
-          <a class="btn" href={download} download><span aria-hidden="true" set:html={win}/>{t('Unduh untuk Windows','Download for Windows')}</a>
+          <button class="btn" id="copy"><span aria-hidden="true" set:html={win}/>{t('Salin perintah','Copy command')}</button>
           <button class="btn ghost" id="open"><span aria-hidden="true" set:html={play}/>{t('Coba demo','Try demo')}</button>
         </div>
+        <p id="feedback" aria-live="polite">{t('Untuk PowerShell atau CMD di Windows x64','For PowerShell or CMD on Windows x64')}</p>
+        <details id="source"><summary>{t('Lihat perintah','View command')}</summary><textarea readonly aria-label="AmpFix command" rows="6">{command}</textarea></details>
       </div>
       <img alt="" src={base+'buddy.png'} width="128" height="116" class="buddy"/>
     </div>
@@ -90,7 +93,7 @@ const demo=[
     <div>
       <h2>{t('Baru pertama kali?','First time here?')}</h2>
       <p>{t('Pakai tombol panah atau ketik pilihan, lalu tekan Enter.','Use the arrow keys or type a shortcut, then press Enter.')}</p>
-      <small>Windows x64 · 1.0.0 · <a href={download+'.sha256'} download>SHA-256</a></small>
+      <small><a href={download} download>{t("Unduh ZIP untuk penggunaan offline","Download ZIP for offline use")}</a><br/>Windows x64 · 1.0.0 · <a href={download+'.sha256'} download>SHA-256</a></small>
     </div>
     <ol>{steps.map(([name,desc])=><li><h3>{name}</h3><p>{desc}</p></li>)}</ol>
   </section>
@@ -121,6 +124,20 @@ const demo=[
 </main>
 <footer><div class="wrap"><a href="https://github.com/abdigunasetiawan/ampfix">GitHub</a> / <a href="https://github.com/abdigunasetiawan/ampfix/releases/tag/v1.0.0">v1.0.0</a> · {t('Proyek independen tanpa afiliasi dengan Apache Friends.','Independent project unaffiliated with Apache Friends.')}</div></footer>
 <script>
+  document.querySelector('#copy')?.addEventListener('click',async()=>{
+    const field=document.querySelector<HTMLTextAreaElement>('#source textarea')!
+    const id=document.documentElement.lang==='id'
+    const status=document.querySelector('#feedback')!
+    try {
+      await navigator.clipboard.writeText(field.value)
+      status.textContent=id?'Tersalin! Tempel di PowerShell atau CMD, lalu tekan Enter.':'Copied! Paste into PowerShell or CMD and press Enter.'
+    } catch {
+      document.querySelector<HTMLDetailsElement>('#source')!.open=true
+      field.select()
+      status.textContent=id?'Tekan Ctrl+C untuk menyalin.':'Press Ctrl+C to copy.'
+    }
+  })
+
   document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach(a=>{
     a.onclick=()=>{a.hash=location.hash}
   })

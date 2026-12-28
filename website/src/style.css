@@ -107,3 +107,8 @@ dialog small{padding:10px 26px 26px;text-align:center}
 }
 @media(max-width:379px){.actions .btn{width:100%}.scene p{min-height:160px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.btn{transition:none}}
+
+#source{border:none;padding:0;min-width:0}
+#source summary{font-size:15px;color:var(--blue);padding:6px 0;width:fit-content}
+#source textarea{width:100%;font:13px/1.5 monospace;padding:12px;border:1px solid var(--line);border-radius:8px}
+#feedback{font-size:15px;margin:18px 0 0}

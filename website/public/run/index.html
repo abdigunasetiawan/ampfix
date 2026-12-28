@@ -1,0 +1,32 @@
+# AmpFix for Windows x64. Run from PowerShell.
+& {
+    $ErrorActionPreference = 'Stop'
+    $url = 'https://github.com/abdigunasetiawan/ampfix/releases/download/v1.0.0/ampfix-windows-amd64.zip'
+    $expected = 'b8060016882f4f61a9c4aeacb56f5924921b43ccc83395f995126914a1f79a28'
+    $temp = [IO.Path]::GetTempPath()
+    $dir = [IO.Path]::Combine($temp, 'AmpFix-' + [guid]::NewGuid().ToString('N'))
+    $zip = [IO.Path]::Combine($dir, 'ampfix.zip')
+    $app = [IO.Path]::Combine($dir, 'app')
+    $exe = [IO.Path]::Combine($app, 'ampfix.exe')
+    [void][IO.Directory]::CreateDirectory($dir)
+    try {
+        Write-Host 'AmpFix 1.0.0 | Downloading and verifying...'
+        $ProgressPreference = 'SilentlyContinue'
+        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try {
+            $hash = [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($zip))).Replace('-', '')
+        } finally { $sha.Dispose() }
+        if ($hash -ne $expected) { throw 'AmpFix checksum mismatch. Launch cancelled.' }
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [IO.Compression.ZipFile]::ExtractToDirectory($zip, $app)
+        & $exe
+    } finally {
+        foreach ($file in @($zip, $exe, [IO.Path]::Combine($app,'START.txt'))) {
+            if ([IO.File]::Exists($file)) { [IO.File]::Delete($file) }
+        }
+        foreach ($folder in @($app, $dir)) {
+            if ([IO.Directory]::Exists($folder)) { [IO.Directory]::Delete($folder, $false) }
+        }
+    }
+}

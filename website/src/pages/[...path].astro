@@ -22,7 +22,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/'
 const home=base+lang+'/'
 const download=base+'downloads/ampfix-windows-amd64.zip'
 const page=code?guides[code][lang]:null
-const command=String.raw`powershell.exe -NoProfile -Command "Push-Location -ErrorAction Stop (New-Item -ErrorAction Stop -ItemType Directory -Path ([IO.Path]::GetTempPath()) -Name ([guid]::NewGuid())); try { Invoke-WebRequest -UseBasicParsing https://github.com/abdigunasetiawan/ampfix/releases/download/v1.0.0/ampfix-windows-amd64.zip -OutFile a.zip; if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes((Resolve-Path a.zip).Path))).Replace('-','') -ne 'b8060016882f4f61a9c4aeacb56f5924921b43ccc83395f995126914a1f79a28') {throw 'Invalid ZIP'}; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path a.zip).Path,(Join-Path (Get-Location) app)); & .\app\ampfix.exe } finally { Pop-Location }"`
+const command='irm "https://abdigunasetiawan.github.io/ampfix/run/" | iex'
 const intro=t('AmpFix membantu kamu mencari penyebab Apache atau MySQL gagal menyala, lalu memandu langkah perbaikannya.','Find out why Apache or MySQL won’t start and follow the next steps with AmpFix.')
 const sections=[
   ['start',t('Cara pakai','Get started')],
@@ -30,7 +30,7 @@ const sections=[
   ['faq','FAQ']
 ]
 const steps=[
-  [t('Salin perintah di atas','Copy the command above'),t('Buka PowerShell atau CMD dari menu Start Windows.','Open PowerShell or CMD from the Windows Start menu.')],
+  [t('Salin perintah di atas','Copy the command above'),t('Buka PowerShell dari menu Start Windows.','Open PowerShell from the Windows Start menu.')],
   [t('Tempel lalu tekan Enter','Paste and press Enter'),t('Perintah mengunduh ZIP v1.0.0, memeriksa SHA-256 dan membuka AmpFix dari folder sementara. Pilih bahasa saat diminta.','The command downloads the v1.0.0 ZIP, checks SHA-256 and opens AmpFix from a temporary folder. Choose your language if prompted.')],
   [t('Pilih 1 untuk memeriksa XAMPP','Choose 1 to check XAMPP'),t('Tekan Enter. Jika muncul kode masalah, cari kodenya di panduan di bawah ini.','Press Enter. If you see an error code, look it up in the guides below.')]
 ]
@@ -83,8 +83,8 @@ const demo=[
           <button class="btn" id="copy"><span aria-hidden="true" set:html={win}/>{t('Salin perintah','Copy command')}</button>
           <button class="btn ghost" id="open"><span aria-hidden="true" set:html={play}/>{t('Coba demo','Try demo')}</button>
         </div>
-        <p id="feedback" aria-live="polite">{t('Untuk PowerShell atau CMD di Windows x64','For PowerShell or CMD on Windows x64')}</p>
-        <details id="source"><summary>{t('Lihat perintah','View command')}</summary><textarea readonly aria-label="AmpFix command" rows="6">{command}</textarea></details>
+        <p id="feedback" aria-live="polite">{t('PowerShell di Windows x64','For PowerShell on Windows x64')}</p>
+        <details id="source" open><summary>{t('Perintah PowerShell','PowerShell command')}</summary><textarea readonly aria-label="AmpFix command" rows="2">{command}</textarea></details>
       </div>
       <img alt="" src={base+'buddy.png'} width="128" height="116" class="buddy"/>
     </div>
@@ -130,7 +130,7 @@ const demo=[
     const status=document.querySelector('#feedback')!
     try {
       await navigator.clipboard.writeText(field.value)
-      status.textContent=id?'Tersalin! Tempel di PowerShell atau CMD, lalu tekan Enter.':'Copied! Paste into PowerShell or CMD and press Enter.'
+      status.textContent=id?'Tersalin! Tempel di PowerShell, lalu tekan Enter.':'Copied! Paste into PowerShell and press Enter.'
     } catch {
       document.querySelector<HTMLDetailsElement>('#source')!.open=true
       field.select()

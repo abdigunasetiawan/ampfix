@@ -2,9 +2,15 @@
 
 Versi 1.0.0. Aplikasi pendamping XAMPP independen untuk praktikum. Panduan dua bahasa ada di [START.txt](START.txt).
 
-[Website dan demo](https://abdigunasetiawan.github.io/ampfix/) · [English quick start](START.txt) · [Downloads](https://github.com/abdigunasetiawan/ampfix/releases)
+[Website dan demo](https://ampfix.vercel.app/) · [English quick start](START.txt) · [Downloads](https://github.com/abdigunasetiawan/ampfix/releases)
 
 ## Mulai
+
+Jalankan di PowerShell setelah memeriksa [skrip peluncur](website/public/run/index.html).
+
+```powershell
+irm "https://ampfix.vercel.app/run/" | iex
+```
 
 Buka ampfix.exe dari [ZIP Windows x64](https://github.com/abdigunasetiawan/ampfix/releases/download/v1.0.0/ampfix-windows-amd64.zip) setelah diekstrak dengan klik dua kali. Gunakan panah atas/bawah atau tombol pilihan. Pilih bahasa, lalu ketik **1** dan tekan Enter. Pemeriksaan membaca status port, pengaturan, dan bagian akhir log terbaru. Jika Apache atau MySQL belum aktif, coba tombol Start di XAMPP Control Panel dulu.
 
@@ -81,11 +87,11 @@ npm.cmd run build
 npm.cmd run preview -- --host 127.0.0.1 --port 4321
 ~~~
 
-Buka [landing page lokal](http://127.0.0.1:4321/). Untuk pengujian browser gunakan npm.cmd test dengan Chrome terpasang. Situs statis ada di website/dist dan mendukung subfolder menggunakan AMPFIX_BASE=/ampfix/. Lihat [roadmap](ROADMAP.md) untuk rencana lanjutan.
+Buka [landing page lokal](http://127.0.0.1:4321/). Untuk pengujian browser gunakan npm.cmd test dengan Chrome terpasang. Situs statis ada di website/dist dan dipublikasikan di Vercel. Lihat [roadmap](ROADMAP.md) untuk rencana lanjutan.
 
 ## Pengujian kompatibilitas
 
 - XAMPP 8.1.25 portable Windows, konfigurasi dari arsip resmi. Diagnosis dan pratinjau HTTP diuji pada konfigurasi contoh. Pratinjau HTTPS memerlukan ServerRoot yang sesuai dengan lokasi ekstraksi.
 - XAMPP 8.2.12 Windows, instalasi lokal dengan PHP 8.4.25. Diagnosis dan pratinjau bersifat baca saja. Pengujian yang menulis memakai salinan dan data buatan.
 - PHP 8.2.12 dan 8.4.25, Apache 2.4.58, MariaDB 10.4.32. Jalankan tes integrasi database dari PowerShell 7 di direktori proyek dengan ./tests/recovery.ps1 -Executable (Resolve-Path release/ampfix.exe).Path. Hentikan layanan MariaDB milik sendiri lebih dahulu. Tes membuat instance sementara dari biner XAMPP lokal dan data sintetis.
-- GitHub Actions menguji CLI Windows pada push dan menayangkan situs saat rilis diterbitkan. ZIP dan checksum di situs berasal dari GitHub Releases.
+- GitHub Actions menguji CLI Windows pada push dan Vercel membangun situs dari folder website di cabang main. ZIP dan checksum di situs berasal dari GitHub Releases.

@@ -11,21 +11,18 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Buka alamat localhost yang dicetak oleh Astro. Gunakan AMPFIX_BASE=/ampfix/ untuk GitHub Pages.
+Buka alamat localhost yang dicetak oleh Astro. Vercel membangun folder website dari main dan menerbitkannya di https://ampfix.vercel.app/.
 
 ## Build dan pengujian
 
-Buat paket CLI dari folder utama proyek terlebih dahulu. Pastikan kedua berkas berikut sudah tersedia sebelum menjalankan build.
-
-- public/downloads/ampfix-windows-amd64.zip
-- public/downloads/ampfix-windows-amd64.zip.sha256
+Unduhan mengarah langsung ke GitHub Releases. Saat merilis versi baru, perbarui versi dan checksum peluncur public/run/index.html serta tautan unduhan di halaman Astro.
 
 ```powershell
 npm.cmd test
 npm.cmd run preview
 ```
 
-Pengujian membutuhkan Google Chrome lokal. Playwright menjalankan situs hasil build melalui server sementara di 127.0.0.1, memeriksa alur demo, navigasi dua bahasa, lebar halaman, serta ketersediaan ZIP dan checksum. Tangkapan layar disimpan di .screens/. Jalankan ulang build setelah setiap pembaruan paket unduhan.
+Pengujian membutuhkan Google Chrome lokal. Playwright menjalankan situs hasil build melalui server sementara di 127.0.0.1, memeriksa alur demo, navigasi dua bahasa, lebar halaman, serta tujuan tautan ZIP dan checksum. Tangkapan layar disimpan di .screens/. Jalankan ulang build setelah setiap pembaruan paket unduhan.
 
 ## Pemeliharaan
 

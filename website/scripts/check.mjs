@@ -30,5 +30,7 @@ try {
     assert(page.url().endsWith('/id/errors/MY003/'))
     console.log('OK',w)
   }
-  for(const suffix of ['','.sha256'])assert.equal((await page.request.get(base+'/downloads/ampfix-windows-amd64.zip'+suffix)).status(),200)
+  await page.goto(base+'/')
+  for(const suffix of ['','.sha256'])assert.equal(await page.locator('a[href="https://github.com/abdigunasetiawan/ampfix/releases/download/v1.0.0/ampfix-windows-amd64.zip'+suffix+'"]').count(),1)
+  assert.equal(await page.locator('#source textarea').inputValue(),'irm "https://ampfix.vercel.app/run/" | iex')
 } finally {await browser.close();await server.stop()}

@@ -132,9 +132,15 @@
     .search-match { display: none; }
     .uac { width: calc(100% - 2.4em); }
     .weather, .taskbar .wide { display: none; }
-    .taskbar { padding-right: 5em; }
+    .taskbar { padding-right: max(5em, 40em - 100cqw); }
     .xampp, .terminal { position: relative; inset: auto; }
+    .xampp { width: 100%; font-size: min(12px, (100cqw - 21.6px) / 41.2); } /* 21.6px is the side padding of .desk. */
+    .xampp .wide { display: none; }
+    .xp-row { grid-template-columns: 6.6em 5.4em 4.5em 4.5em; }
+    .xp-row > :is(:nth-child(1), :nth-child(3), :nth-child(7), :nth-child(8)) { display: none; }
+    .xp-log { height: 22em; white-space: normal; }
     .terminal { width: 100%; margin-top: -11em; }
+    .wt-tab { min-width: 0; }
     .wt-new, .wt-bar .controls i:not(:last-child) { display: none; }
     .wt-body { min-height: 0; }
   }
@@ -186,9 +192,8 @@
     .verdict { left: .8em; }
     .compact .terminal { position: absolute; inset: auto 1.4em 5.6em; width: auto; margin: 0; }
     .dialog { width: 40em; margin-left: -20em; }
-    .compact .xampp { position: absolute; left: 1.4em; width: 41.2em; }
-    .compact .xp-row { grid-template-columns: 6.6em 5.4em 4.5em 4.5em; }
-    .compact .xp-row > :is(:nth-child(1), :nth-child(3), :nth-child(7), :nth-child(8)) { display: none; }
+    .compact .xampp { position: absolute; left: 1.4em; width: 41.2em; font-size: inherit; }
+    .compact .xp-log { height: 14em; }
   }
   @media (prefers-reduced-motion: reduce) {
     .terminal:not(.off), .dialog:not(.off), .search:not(.off), .dim:not(.off) .uac, .shutdown i { animation: none; }

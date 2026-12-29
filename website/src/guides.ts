@@ -1,24 +1,24 @@
 export const guides = {
   AP001: {
-    id: ['Port Apache sudah dipakai', 'Apache menampilkan situs tugasmu di browser. Port adalah nomor pintu masuk ke situs itu. Jika aplikasi lain memakai pintu yang sama, Apache bisa gagal menyala.',
+    id: ['Port Apache sudah dipakai', 'Apache menampilkan situs proyekmu di browser. Port adalah nomor pintu masuk ke situs itu. Jika aplikasi lain memakai pintu yang sama, Apache bisa gagal menyala.',
       'Buka AmpFix dan periksa nama aplikasi yang sedang memakai port. Jika kamu tidak mengenalinya, jangan hentikan proses tersebut.',
       'Jika konflik terjadi pada port HTTP, hentikan Apache lewat XAMPP Control Panel. Buka menu perbaikan Apache dan periksa usulan port baru.',
-      'Setujui hanya jika perubahan sesuai. Nyalakan lagi Apache, lalu buka alamat baru di browser. Contohnya, gunakan http://localhost:8080/tugas/ jika port barunya 8080.',
-      'Jika yang bermasalah adalah HTTPS atau port 443, minta bantuan asisten praktikum untuk mengecek pengaturan SSL.'],
+      'Setujui hanya jika perubahan sesuai. Nyalakan lagi Apache, lalu buka alamat baru di browser. Contohnya, gunakan http://localhost:8080/nama-proyek/ jika port barunya 8080.',
+      'Jika yang bermasalah adalah HTTPS atau port 443, minta bantuan orang yang paham XAMPP untuk mengecek pengaturan SSL.'],
     en: ['Apache port already in use', 'Apache serves your project in the browser. A port works like a numbered door to your site. Apache may fail to start if another app is using that door.',
       'Open AmpFix and check which app is using the port. Leave unfamiliar processes running.',
       'For an HTTP conflict, stop Apache in the XAMPP Control Panel. Open the Apache repair menu and review the proposed port.',
       'If the change looks right, confirm it. Start Apache again and open the new address. For example, use http://localhost:8080/project/ if the new port is 8080.',
-      'For HTTPS or port 443, ask a lab assistant to check the SSL settings.']
+      'For HTTPS or port 443, ask someone who knows XAMPP to check the SSL settings.']
   },
   AP002: {
     id: ['Port HTTPS Apache sedang dipakai', 'HTTPS memakai port tersendiri, biasanya 443. Gunakan menu S jika muncul AP002.',
       'Periksa lokasi XAMPP dan port usulan. Tekan Enter untuk mencoba 8443. Ketik YA untuk menyimpan jika sesuai.',
-      'Mulai ulang Apache. Coba https://localhost:8443/ jika memilih 8443. Jika browser memperingatkan tentang sertifikat, minta bantuan asisten lab.',
+      'Mulai ulang Apache. Coba https://localhost:8443/ jika memilih 8443. Jika browser memperingatkan tentang sertifikat, minta bantuan orang yang paham XAMPP.',
       'Untuk membatalkan perubahan pilih B lalu 1 dan pilih ID cadangan.'],
     en: ['Apache HTTPS port in use', 'HTTPS uses a separate port, usually 443. Choose S for AP002.',
       'Check the XAMPP location and proposed port. Press Enter to try 8443. Type YES to save if appropriate.',
-      'Restart Apache. Try https://localhost:8443/ if you chose 8443. Ask your lab assistant about any certificate warning.',
+      'Restart Apache. Try https://localhost:8443/ if you chose 8443. If the browser warns about the certificate, ask someone who knows XAMPP.',
       'To undo, choose B, then 1 and select your backup ID.']
   },
   PM002: {
@@ -51,17 +51,17 @@ export const guides = {
       'Jangan hapus berkas di folder mysql/data atau menimpanya dengan folder backup bawaan.',
       'Jika MySQL masih bisa menyala, gunakan Ekspor di phpMyAdmin. Jika gagal menyala, pastikan MySQL sudah berhenti. Pilih menu 9 di AmpFix pada komputer pribadi.',
       'Periksa lokasi data dan kebutuhan ruang. AmpFix mengekspor dari salinan. Ketik kata sandi root di kolom tersembunyi pada terminal, atau tekan Enter jika kosong. Jangan bagikan kata sandi.',
-      'File SQL bisa berisi data pribadi dan hasilnya mungkin tidak lengkap. Minta asisten menguji impor di instalasi kosong yang terpisah. Bandingkan tabel dan jumlah baris sebelum memakai hasilnya.'],
+      'File SQL bisa berisi data pribadi dan hasilnya mungkin tidak lengkap. Minta orang yang paham database menguji impor di instalasi kosong yang terpisah. Bandingkan tabel dan jumlah baris sebelum memakai hasilnya.'],
     en: ['MySQL logged a storage problem', 'MySQL reported a problem reading or writing data. Logs can include older entries, so check the time first.',
       'Open Logs on the MySQL row of the XAMPP Control Panel. Compare the message time with the failed start.',
       'Keep all files in mysql/data intact. Avoid replacing them with the bundled backup folder.',
       'If MySQL starts, use Export in phpMyAdmin. Otherwise keep MySQL stopped and choose option 9 in AmpFix on a private computer.',
       'Review the source and storage requirements. AmpFix exports from a copy. Enter the root password at the hidden terminal prompt, or press Enter for a blank password. Keep passwords private.',
-      'The SQL file can hold private information and may be incomplete. Ask a lab assistant to test it on a separate empty installation, checking the tables and row counts.']
+      'The SQL file can hold private information and may be incomplete. Ask someone who knows databases to test it on a separate empty installation, checking the tables and row counts.']
   },
   PH001: {
     id: ['PHP belum siap terhubung ke MySQL', 'MySQLi dan PDO MySQL adalah dua modul PHP yang sering dipakai untuk membaca data proyek.',
-      'Jika tugasmu memakai MySQL, pilih menu 7. Pastikan lokasi XAMPP benar, lalu periksa modul yang akan diaktifkan.',
+      'Jika proyekmu memakai MySQL, pilih menu 7. Pastikan lokasi XAMPP benar, lalu periksa modul yang akan diaktifkan.',
       'Ketik YA untuk melanjutkan. AmpFix menguji modul dan menyimpan cadangan php.ini sebelum mengubahnya. Catat ID cadangan.',
       'Mulai ulang Apache dari XAMPP Control Panel. Coba kembali proyekmu. Untuk membatalkan perubahan, pilih menu 8 dan ID yang tadi dicatat.'],
     en: ['PHP is missing MySQL support', 'MySQLi and PDO MySQL are two PHP modules often used to access project data.',

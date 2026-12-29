@@ -9,7 +9,9 @@ import Mistakes from '../Mistakes.astro'
 import Command from '../Command.astro'
 import Safety from '../Safety.astro'
 import arrow from '@tabler/icons/outline/arrow-right.svg?raw'
+import close from '@tabler/icons/outline/x.svg?raw'
 import github from '@tabler/icons/outline/brand-github.svg?raw'
+import menuIcon from '@tabler/icons/outline/menu-2.svg?raw'
 import moon from '@tabler/icons/outline/moon.svg?raw'
 import sun from '@tabler/icons/outline/sun.svg?raw'
 import { guides, type Code, type Language } from '../guides'
@@ -46,7 +48,7 @@ const steps=[
 const faq=[
   [t('Apa yang perlu saya instal?','What do I need to install?'),t('Siapkan XAMPP di Windows x64. Setelah diekstrak, AmpFix bisa langsung dibuka tanpa instalasi tambahan atau koneksi internet.','You need XAMPP on Windows x64. Once extracted, AmpFix runs offline without additional installation.')],
   [t('Bagaimana jika folder XAMPP tidak ditemukan?','What if AmpFix cannot find XAMPP?'),t('Pilih menu 5 dan masukkan lokasi folder yang berisi xampp-control.exe, misalnya D:\\xampp.','Choose option 5 and enter the folder containing xampp-control.exe, such as D:\\xampp.')],
-  [t('Apakah data tugas saya ikut berubah?','Will AmpFix change my coursework?'),t('Menu 1 hanya membaca informasi. Menu A, 2, S, P dan 7 mengubah pengaturan setelah kamu setuju. Menu Q hanya mengubah izin xampp-control.ini. Menu 9 mencoba mengekspor SQL dari salinan. Folder proyek dan isi database tidak diubah.','Option 1 only reads information. Options A, 2, S, P and 7 change settings with your approval. Option Q only changes permissions on xampp-control.ini. Option 9 attempts an SQL export from a copy. Your projects and database contents stay untouched.')],
+  [t('Apakah proyek dan database saya ikut berubah?','Will AmpFix change my projects or databases?'),t('Tidak. Folder proyek dan isi database tidak diubah. Menu 1 hanya membaca informasi. Menu A, 2, S, P dan 7 mengubah pengaturan setelah kamu setuju. Menu Q hanya mengubah izin xampp-control.ini. Menu 9 mencoba mengekspor SQL dari salinan.','No. Your project folders and database contents stay untouched. Option 1 only reads information. Options A, 2, S, P and 7 change settings with your approval. Option Q only changes permissions on xampp-control.ini. Option 9 attempts an SQL export from a copy.')],
   [t('Bagaimana cara membatalkan perubahan?','How do I undo a change?'),t('Pilih menu 4 untuk memulihkan pengaturan Apache, 8 untuk PHP, atau B untuk HTTPS, MySQL, phpMyAdmin, dan izin Quit. Setelah itu, mulai ulang Apache melalui XAMPP Control Panel.','Choose option 4 to restore Apache settings, 8 for PHP or B for HTTPS, MySQL, phpMyAdmin and the Quit permission. Then restart Apache from the XAMPP Control Panel.')],
   [t('Bagaimana cara mengganti bahasa?','How do I change the language?'),t('Pilih menu 6 di AmpFix. Pilihan bahasa di situs ini hanya berlaku untuk halaman web.','Choose option 6 in AmpFix. The language switch on this site only affects the website.')]
 ]
@@ -71,13 +73,14 @@ const faq=[
 <header>
   <div class="wrap top">
     <a class="brand" href={home}><img width="32" height="32" src={base+'mark.png'} alt=""/>AmpFix</a>
-    <nav>{sections.map(([key,label])=><a href={code?home+'#'+key:'#'+key}>{label}</a>)}</nav>
+    <nav id="menu" popover>{sections.map(([key,label])=><a href={code?home+'#'+key:'#'+key}>{label}</a>)}<a class="menu-only" href={repo}>GitHub</a></nav>
     <div class="prefs">
     <a class="icon-button github" href={repo} aria-label={t('Repo GitHub','GitHub repo')}><span aria-hidden="true" set:html={github}/><span class="github-text">GitHub</span></a>
     <button type="button" id="theme" class="icon-button" aria-label={t('Tema gelap','Dark theme')} aria-pressed="false">
       <span class="moon" aria-hidden="true" set:html={moon}/><span class="sun" aria-hidden="true" set:html={sun}/>
     </button>
     <div class="lang">{['id','en'].map(l=><a data-lang lang={l} aria-label={l==='en'?'English':'Bahasa Indonesia'} aria-current={lang===l?'page':undefined} href={base+l+'/'+(code?'errors/'+code+'/':'')}>{l.toUpperCase()}</a>)}</div>
+    <button type="button" class="icon-button menu-only" popovertarget="menu" aria-label="Menu"><span class="menu-open" aria-hidden="true" set:html={menuIcon}/><span class="menu-close" aria-hidden="true" set:html={close}/></button>
     </div>
   </div>
 </header>
@@ -153,6 +156,12 @@ const faq=[
   })
   system.addEventListener('change', event => {
     if (!manualTheme) setTheme(event.matches ? 'dark' : 'light')
+  })
+
+  // On phones the links open as a menu. Elsewhere it is always visible and never open.
+  const menu = document.querySelector<HTMLElement>('#menu')!
+  menu.addEventListener('click', event => {
+    if ((event.target as Element).closest('a') && menu.matches(':popover-open')) menu.hidePopover()
   })
 
   const toast = document.querySelector<HTMLElement>('#toast')!

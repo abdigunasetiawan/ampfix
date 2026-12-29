@@ -1,6 +1,6 @@
 # AmpFix untuk Windows x64
 
-Versi 1.1.2. Aplikasi pendamping XAMPP independen untuk praktikum. Panduan dua bahasa ada di [START.txt](START.txt).
+Versi 1.1.2. Aplikasi pendamping XAMPP independen untuk Windows. Panduan dua bahasa ada di [START.txt](START.txt).
 
 [Website dan demo](https://ampfix.vercel.app/) · [English quick start](START.txt) · [Downloads](https://github.com/abdigunasetiawan/ampfix/releases)
 
@@ -20,19 +20,19 @@ Menu **1** memeriksa tanpa mengubah apa pun. Pemeriksaan membaca status port, pe
 | --- | --- |
 | AP010 atau MY010 | Nyalakan layanan yang dibutuhkan, lalu periksa lagi. |
 | AP001 | Pilih menu 2, lihat port usulan dan konfirmasi hanya jika sesuai. |
-| AP002 | Port HTTPS dipakai program lain. Tunjukkan nama aplikasinya ke asisten. |
+| AP002 | Port HTTPS dipakai program lain. Tunjukkan nama aplikasinya saat meminta bantuan. |
 | AP002 | Pilih S, tinjau port HTTPS seperti 8443 lalu mulai ulang Apache. Sertifikat tidak diubah. |
 | PM002 | Mulai MySQL dari XAMPP lalu pilih P. Hanya konfigurasi satu server TCP lokal 127.0.0.1 yang didukung. |
 | XC001 | Buka AmpFix sebagai administrator lalu pilih Q. Hanya akun Windows yang sedang login yang mendapat izin mengubah xampp-control.ini. Menu Q juga mengganti izin Everyone dari AmpFix 1.1.0. |
 | MY001 | Cek apakah ada MySQL lain yang aktif. Menu A bisa memindahkan MySQL XAMPP ke port kosong mulai 3307 di mysql/bin/my.ini. Port database di proyek perlu disesuaikan sendiri. Jangan hapus berkas database. |
-| MY003 | Log menunjukkan kemungkinan masalah penyimpanan. Simpan data asli. Jika MySQL tidak bisa dijalankan, lihat menu 9 bersama asisten. |
-| PH001 | Jika tugas memerlukan MySQL, pilih menu 7. Baca perubahan dan ketik YA untuk mengaktifkan modul PHP. |
+| MY003 | Log menunjukkan kemungkinan masalah penyimpanan. Simpan data asli. Jika MySQL tidak bisa dijalankan, lihat menu 9 bersama orang yang paham database. |
+| PH001 | Jika proyekmu memerlukan MySQL, pilih menu 7. Baca perubahan dan ketik YA untuk mengaktifkan modul PHP. |
 
 Menu B membatalkan perubahan HTTPS, port MySQL, port phpMyAdmin, atau izin xampp-control.ini. Menu R menyimpan laporan TXT berisi versi, kode dan status di folder AmpFix-Reports pada profil Windows. Kirim hanya laporan itu ketika meminta bantuan. Menu 6 mengubah bahasa.
 
 ## Koneksi PHP ke MySQL
 
-Menu 7 memeriksa pengaturan MySQLi dan PDO MySQL pada php/php.ini. AmpFix menguji dua DLL lokal memakai php.exe -n tanpa menjalankan skrip proyek. Cadangan tersimpan dalam .ampfix/php di folder XAMPP. Setelah menyimpan, mulai ulang Apache dan coba proyek lagi. Menu 8 memulihkan cadangan jika pengaturan lain masih cocok. Jika pemeriksaan gagal, simpan berkas asli dan minta bantuan asisten. AmpFix tidak mengunduh DLL atau mengubah kata sandi.
+Menu 7 memeriksa pengaturan MySQLi dan PDO MySQL pada php/php.ini. AmpFix menguji dua DLL lokal memakai php.exe -n tanpa menjalankan skrip proyek. Cadangan tersimpan dalam .ampfix/php di folder XAMPP. Setelah menyimpan, mulai ulang Apache dan coba proyek lagi. Menu 8 memulihkan cadangan jika pengaturan lain masih cocok. Jika pemeriksaan gagal, simpan berkas asli dan minta bantuan orang yang paham PHP. AmpFix tidak mengunduh DLL atau mengubah kata sandi.
 
 ## Menyelamatkan database
 
@@ -42,12 +42,12 @@ Jika MySQL berjalan normal, gunakan Ekspor di phpMyAdmin. Menu 9 ditujukan untuk
 2. Ketik kata sandi root di prompt tersembunyi, atau Enter jika kosong. Dari terminal gunakan opsi --ask-password jika memakai kata sandi. Jangan mengetik kata sandi sebagai argumen. AmpFix mendukung kata sandi satu baris hingga 256 byte tanpa karakter kontrol, struktur mysql/data standar, dan nama database sederhana. Proses berhenti jika ada server MySQL atau MariaDB aktif di komputer atau berkas yang terkunci untuk penulisan.
 3. Setelah konfirmasi, AmpFix memeriksa salinan dan menjalankan server sementara tanpa TCP pada salinan tersebut. Jika gagal dimulai, AmpFix dapat mencoba mode InnoDB 1 pada salinan baru. [Mode pemulihan MariaDB](https://mariadb.com/docs/server/server-usage/storage-engines/innodb/innodb-troubleshooting/innodb-recovery-modes) dapat melewatkan bagian data yang rusak.
 4. Hasil ada di %LOCALAPPDATA%\AmpFix\Recovery dalam folder terpisah. recovered.sql dan checksum SHA-256 bersifat pribadi. Folder kerja bisa menyisakan salinan sementara jika proses terputus. Jangan unggah ke forum atau repositori.
-5. File SQL dapat berisi prosedur, event, trigger dan data sensitif. Jangan mengeksekusi file dari sumber asing. Minta asisten memeriksa dan menguji hasil pada instalasi kosong yang terisolasi. Bandingkan tabel, jumlah baris dan isi penting. Checksum hanya memeriksa integritas file. Ekspor yang berhasil tidak menjamin semua data kembali.
+5. File SQL dapat berisi prosedur, event, trigger dan data sensitif. Jangan mengeksekusi file dari sumber asing. Minta orang yang paham database memeriksa dan menguji hasil pada instalasi kosong yang terisolasi. Bandingkan tabel, jumlah baris dan isi penting. Checksum hanya memeriksa integritas file. Ekspor yang berhasil tidak menjamin semua data kembali.
 
 ## Batas dukungan
 
 - Menu 2 mengubah satu port HTTP standar di apache/conf/httpd.conf dan ServerName yang cocok. Virtual host khusus, XAMPP Control Panel dan aplikasi yang mengacu ke port lama mungkin memerlukan penyesuaian sendiri.
-- Cadangan HTTP di .ampfix/backups dalam folder XAMPP hanya berisi konfigurasi Apache beserta checksum. Menu 4 memulihkan konfigurasi. Cadangkan database dan tugas secara terpisah.
+- Cadangan HTTP di .ampfix/backups dalam folder XAMPP hanya berisi konfigurasi Apache beserta checksum. Menu 4 memulihkan konfigurasi. Cadangkan database dan proyek secara terpisah.
 - Jika tersedia, AmpFix menjalankan httpd.exe -t untuk memeriksa sintaks saat mengubah atau memulihkan berkas. Hanya pilih instalasi tepercaya. Jalankan ulang Apache sendiri untuk mengecek hasil akhirnya.
 - Diagnosis tidak menguji login atau menghentikan proses lain. Pendeteksian log terbatas pada 64 KiB terakhir log standar yang diubah dalam 24 jam terakhir. Menu 9 tidak memperbaiki server asli, menyalin akun atau mengimpor hasil secara otomatis.
 

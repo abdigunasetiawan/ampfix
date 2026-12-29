@@ -14,7 +14,7 @@ const last=Math.max(...log.map(([,time])=>seconds(time)))
 const at=(from:string,to?:string,name='')=>({'data-from':from,'data-to':to,class:name+(visible(from,to,still)?'':' off')})
 ---
 <div {...at(from,to,'xampp')}>
-  <div class="xp-title"><i class="xp-icon"></i><span class="xp-caption">XAMPP Control Panel v3.3.0 &nbsp; [ Compiled: Apr 6th 2021 ]</span><span class="controls"><i>─</i><i>☐</i><i data-point={close}>✕{close&&<Cursor/>}</i></span></div>
+  <div class="xp-title"><i class="xp-icon"></i><span class="xp-caption">XAMPP Control Panel v3.3.0<span class="wide"> &nbsp; [ Compiled: Apr 6th 2021 ]</span></span><span class="controls"><i>─</i><i>☐</i><i data-point={close}>✕{close&&<Cursor/>}</i></span></div>
   <div class="xp-head"><i class="xp-icon"></i>XAMPP Control Panel v3.3.0</div>
   <div class="xp-main">
     <div class="xp-modules">

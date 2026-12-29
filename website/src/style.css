@@ -41,7 +41,7 @@ header { position: fixed; z-index: 10; inset: 0 0 auto; background: var(--bg); b
 .brand, nav a, .lang a { text-decoration: none; }
 .brand { gap: 10px; color: var(--ink); font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 .brand img { width: 30px; height: 30px; }
-nav { gap: 26px; }
+nav { position: static; gap: 26px; margin: 0; padding: 0; border: 0; background: none; overflow: visible; }
 nav a { padding-block: 8px; color: var(--muted); font-size: 15px; font-weight: 500; }
 nav a:hover { color: var(--ink); }
 .prefs { gap: 8px; }
@@ -50,7 +50,8 @@ nav a:hover { color: var(--ink); }
 .icon-button:hover { background: var(--selected); }
 .sun, [data-theme="dark"] .moon { display: none; }
 [data-theme="dark"] .sun { display: inline; }
-#theme svg { display: block; width: 20px; height: 20px; margin: auto; }
+.menu-only { display: none; }
+.menu-only svg, #theme svg { display: block; width: 20px; height: 20px; margin: auto; }
 .github { display: flex; align-items: center; justify-content: center; gap: 8px; width: auto; padding: 0 12px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .github svg, .github-link svg { display: block; width: 20px; height: 20px; }
 .lang { padding: 3px; font-size: 14px; font-weight: 600; }
@@ -143,15 +144,18 @@ footer { padding-block: 26px; border-top: 1px solid var(--line); color: var(--mu
 @media (max-width: 900px) {
 }
 @media (max-width: 670px) {
-  .github { width: 40px; padding: 0; }
-  .github-text { display: none; }
-  :root { --header-height: 101px; }
-  .top { display: grid; grid-template-columns: 1fr auto; align-content: center; }
-  nav { grid-area: 2 / 1 / auto / -1; }
-  .prefs { grid-area: 1 / 2; }
+  .github { display: none; }
+  .menu-only { display: block; }
+  .top { gap: 4px; }
+  nav { position: fixed; inset: var(--header-height) 0 0; display: none; width: auto; height: auto; max-width: none; max-height: none; padding: 8px 24px 24px; background: var(--bg); overflow: auto; }
+  nav:popover-open { display: block; }
+  nav a { display: block; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 22px; font-weight: 600; }
+  html:has(nav:popover-open) { overflow: hidden; }
+  header:has(nav:popover-open) .menu-open, header:not(:has(nav:popover-open)) .menu-close { display: none; }
 }
 @media (max-width: 350px) {
-  .github { display: none; } /* The hero and footer still link to GitHub. */
+  .prefs { gap: 6px; }
+  .lang a { padding-inline: 6px; }
 }
 @media (max-width: 520px) {
   .prompt-bar { padding-inline: 14px; }

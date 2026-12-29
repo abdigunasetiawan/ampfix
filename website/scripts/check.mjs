@@ -24,6 +24,11 @@ try {
     assert(!await page.getByText('PS C:').isVisible())
     assert(await page.locator('.tray-menu').getByText('Quit').isVisible())
     assert(await page.locator('#mistakes .verdict.right').first().isVisible())
+    // Windows in the illustrations stay inside their panel.
+    assert.deepEqual(await page.locator('.demo :is(.xampp, .terminal)').evaluateAll(els=>els.filter(el=>{
+      const box=el.getBoundingClientRect(),panel=el.closest('.demo').getBoundingClientRect()
+      return box.left<panel.left||box.right>panel.right||box.top<panel.top||box.bottom>panel.bottom
+    }).map(el=>el.className)),[],'window cut off at '+w)
     await page.locator('#copy').click()
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'irm "https://ampfix.vercel.app/run/" | iex')
     const toast=page.locator('#toast.show')
@@ -36,7 +41,27 @@ try {
     await page.keyboard.press('Control+c')
     await toast.getByText('Teks tersalin').waitFor()
     const repo='https://github.com/abdigunasetiawan/ampfix'
-    assert.equal(await page.locator('header a[href="'+repo+'"]').isVisible(),w>350)
+    // On phones the links sit in a menu, and the header stays on one row.
+    const links=page.locator('header nav a'),open=page.locator('header button[popovertarget]')
+    assert.equal(await page.locator('header').evaluate(el=>el.offsetHeight),73)
+    assert.equal(await page.locator('header .github').isVisible(),w>670)
+    assert.equal(await open.isVisible(),w<=670)
+    assert.equal(await links.first().isVisible(),w>670)
+    if(w<=670){
+      await open.click()
+      assert.equal(await page.locator('header nav a:visible').count(),4)
+      assert.deepEqual(await page.locator('#menu').evaluate(el=>[el.offsetTop,el.offsetHeight,el.offsetWidth===document.documentElement.clientWidth]),[73,847,true])
+      await page.screenshot({path:'.screens/menu-'+w+'.png'})
+      await open.click()
+      assert(!await links.first().isVisible())
+      await open.click()
+      await page.keyboard.press('Escape')
+      assert(!await links.first().isVisible())
+      await open.click()
+      await links.nth(2).click()
+      assert(page.url().endsWith('#faq'))
+      assert(!await links.first().isVisible())
+    }
     assert(await page.locator('.hero a[href="'+repo+'"]').isVisible())
     assert(await page.locator('footer a[href="https://abdi-dev.my.id/"]').isVisible())
     assert(await page.locator('footer').getByText('GPL-3.0').isVisible())
